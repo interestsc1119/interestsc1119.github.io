@@ -1,22 +1,22 @@
 {
   "code": "930955",
   "name": "中证红利低波动100指数",
-  "updated_at": "2026-12-03T01:39:57+08:00",
-  "data_as_of": "2026-12-02",
+  "updated_at": "2026-12-04T05:39:14+08:00",
+  "data_as_of": "2026-12-03",
   "status": "current",
-  "history_days": 1327,
+  "history_days": 1328,
   "history_source": "中证指数公司",
   "metrics": {
-    "close": 11692.19,
-    "ma250": 11667.83,
-    "daily_return": -0.38,
-    "return_1m": -0.79,
-    "return_ytd": -0.84,
-    "distance_ma250_pct": 0.21,
+    "close": 11699.98,
+    "ma250": 11666.48,
+    "daily_return": 0.07,
+    "return_1m": -0.28,
+    "return_ytd": -0.77,
+    "distance_ma250_pct": 0.29,
     "ma250_change_20d_pct": -0.32,
     "max_drawdown_1y": -14.14,
-    "reference_band_low": 11317.79,
-    "reference_band_high": 12017.86
+    "reference_band_low": 11316.48,
+    "reference_band_high": 12016.47
   },
   "verification": {
     "status": "official_single",
@@ -32,22 +32,22 @@
       "label": "中证官方单源 · 日期与历史检查通过（未独立核验）"
     },
     "basis": "CSI_PERF_PE_TTM_AND_DP1",
-    "pe_ttm": 9.39,
-    "pe_percentile_5y": 96.62,
-    "dividend_yield": 4.48,
+    "pe_ttm": 9.37,
+    "pe_percentile_5y": 96.37,
+    "dividend_yield": 4.49,
     "pb": null,
     "history_days": 1212,
-    "pe_as_of": "2026-12-02",
-    "dividend_as_of": "2026-12-02",
+    "pe_as_of": "2026-12-03",
+    "dividend_as_of": "2026-12-03",
     "dividend_history": {
       "status": "recent_sample",
-      "percentile": 75.0,
+      "percentile": 77.36,
       "percentile_5y": null,
-      "sample_days": 52,
+      "sample_days": 53,
       "start": "2026-09-22",
-      "end": "2026-12-02",
-      "as_of": "2026-12-02",
-      "label": "已采集样本 · 52个交易日（非5年分位）",
+      "end": "2026-12-03",
+      "as_of": "2026-12-03",
+      "label": "已采集样本 · 53个交易日（非5年分位）",
       "basis": "CSI_DP1_TOTAL_SHARES_PERCENT",
       "source": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/indicator/930955indicator.xls",
       "minimum_sample_days": 20,
@@ -60,9 +60,9 @@
       "history": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=930955",
       "indicator": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/indicator/930955indicator.xls"
     },
-    "history_start": "2021-12-02",
-    "history_end": "2026-12-02",
-    "official_pe1": 9.37,
+    "history_start": "2021-12-03",
+    "history_end": "2026-12-03",
+    "official_pe1": 9.35,
     "official_channel_pe_difference_pct": 0.21
   },
   "strategy": {
@@ -81,32 +81,27 @@
     "conditions": [
       {
         "label": "PE近5年分位≤30%",
-        "value": "96.62%",
+        "value": "96.37%",
         "met": false
       },
       {
         "label": "股息率≥4%",
-        "value": "4.48%",
+        "value": "4.49%",
         "met": true
       },
       {
         "label": "点位≤250日年线",
-        "value": "相对年线+0.21%",
+        "value": "相对年线+0.29%",
         "met": false
       }
     ],
     "manual_checks": "执行前确认长期闲置资金、能承受权益回撤、分红风险和基金费用/溢价；页面不知道你的真实仓位。",
     "state": "wait",
     "title": "估值尚未进入低位配置区",
-    "reason": "PE近5年分位96.62%，未达到≤30%的观察阈值；低于年线也不会单独触发买入。",
+    "reason": "PE近5年分位96.37%，未达到≤30%的观察阈值；低于年线也不会单独触发买入。",
     "action": "保留本次计划资金，等待估值改善；不根据单日涨跌改变长期持仓。"
   },
   "chart": [
-    {
-      "date": "2025-11-21",
-      "close": 12038.31,
-      "ma250": 11709.57
-    },
     {
       "date": "2025-11-24",
       "close": 11991.3,
@@ -1351,6 +1346,11 @@
       "date": "2026-12-02",
       "close": 11692.19,
       "ma250": 11667.83
+    },
+    {
+      "date": "2026-12-03",
+      "close": 11699.98,
+      "ma250": 11666.48
     }
   ],
   "sources": {
