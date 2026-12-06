@@ -1,9 +1,9 @@
 {
   "code": "930955",
   "name": "中证红利低波动100指数",
-  "updated_at": "2026-12-05T11:42:50+08:00",
+  "updated_at": "2026-12-06T11:21:38+08:00",
   "data_as_of": "2026-12-04",
-  "status": "current",
+  "status": "stale",
   "history_days": 1330,
   "history_source": "中证指数公司",
   "metrics": {
@@ -19,17 +19,14 @@
     "reference_band_high": 12015.43
   },
   "verification": {
-    "status": "official_single",
-    "label": "中证官方单源 · 收盘日期与历史检查通过（未独立核验）",
-    "sources": [
-      "中证指数公司"
-    ]
+    "status": "stale",
+    "label": "未取得完整新数据，沿用缓存并暂停建议"
   },
   "valuation": {
-    "status": "official_single",
+    "status": "stale",
     "verification": {
-      "status": "official_single",
-      "label": "中证官方单源 · 日期与历史检查通过（未独立核验）"
+      "status": "stale",
+      "label": "沿用缓存估值，等待官方完整新数据"
     },
     "basis": "CSI_PERF_PE_TTM_AND_DP1",
     "pe_ttm": 9.48,
@@ -40,14 +37,14 @@
     "pe_as_of": "2026-12-04",
     "dividend_as_of": "2026-12-04",
     "dividend_history": {
-      "status": "recent_sample",
-      "percentile": 51.85,
+      "status": "stale",
+      "percentile": null,
       "percentile_5y": null,
       "sample_days": 54,
       "start": "2026-09-22",
       "end": "2026-12-04",
       "as_of": "2026-12-04",
-      "label": "已采集样本 · 54个交易日（非5年分位）",
+      "label": "沿用缓存，本次不显示股息率分位",
       "basis": "CSI_DP1_TOTAL_SHARES_PERCENT",
       "source": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/indicator/930955indicator.xls",
       "minimum_sample_days": 20,
@@ -96,10 +93,10 @@
       }
     ],
     "manual_checks": "执行前确认长期闲置资金、能承受权益回撤、分红风险和基金费用/溢价；页面不知道你的真实仓位。",
-    "state": "wait",
-    "title": "估值尚未进入低位配置区",
-    "reason": "PE近5年分位97.65%，未达到≤30%的观察阈值；低于年线也不会单独触发买入。",
-    "action": "保留本次计划资金，等待估值改善；不根据单日涨跌改变长期持仓。"
+    "state": "paused",
+    "title": "官方行情不完整，暂缓新增配置",
+    "reason": "收盘价与年线数据不完整或已过期。",
+    "action": "等待官方完整收盘数据；不把缺数据解释为指数不值得持有。"
   },
   "chart": [
     {
