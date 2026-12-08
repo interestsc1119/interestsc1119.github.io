@@ -1,17 +1,5 @@
 [
   {
-    "date": "2026-11-07",
-    "data_as_of": "2026-11-06",
-    "shortlisted_count": 15,
-    "verified_count": 15,
-    "scores": {
-      "stable": 65.1,
-      "balanced": 76.1,
-      "growth": 76.0
-    },
-    "average_return_1y": 34.78
-  },
-  {
     "date": "2026-11-08",
     "data_as_of": "2026-11-06",
     "shortlisted_count": 15,
@@ -358,5 +346,17 @@
       "growth": 68.0
     },
     "average_return_1y": 35.68
+  },
+  {
+    "date": "2026-12-08",
+    "data_as_of": "2026-12-07",
+    "shortlisted_count": 15,
+    "verified_count": 15,
+    "scores": {
+      "stable": 64.1,
+      "balanced": 69.5,
+      "growth": 67.9
+    },
+    "average_return_1y": 35.25
   }
 ]
