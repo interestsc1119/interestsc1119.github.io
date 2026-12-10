@@ -1,22 +1,22 @@
 {
   "code": "930955",
   "name": "中证红利低波动100指数",
-  "updated_at": "2026-12-09T14:54:17+08:00",
-  "data_as_of": "2026-12-08",
+  "updated_at": "2026-12-10T18:34:17+08:00",
+  "data_as_of": "2026-12-10",
   "status": "current",
-  "history_days": 1328,
+  "history_days": 1329,
   "history_source": "中证指数公司",
   "metrics": {
-    "close": 11938.79,
-    "ma250": 11664.65,
-    "daily_return": 0.09,
-    "return_1m": 1.51,
-    "return_ytd": 1.25,
-    "distance_ma250_pct": 2.35,
-    "ma250_change_20d_pct": -0.31,
+    "close": 11917.75,
+    "ma250": 11663.53,
+    "daily_return": 0.33,
+    "return_1m": 2.53,
+    "return_ytd": 1.07,
+    "distance_ma250_pct": 2.18,
+    "ma250_change_20d_pct": -0.29,
     "max_drawdown_1y": -14.14,
-    "reference_band_low": 11314.71,
-    "reference_band_high": 12014.58
+    "reference_band_low": 11313.62,
+    "reference_band_high": 12013.43
   },
   "verification": {
     "status": "official_single",
@@ -26,28 +26,28 @@
     ]
   },
   "valuation": {
-    "status": "official_single",
+    "status": "pending",
     "verification": {
-      "status": "official_single",
-      "label": "中证官方单源 · 日期与历史检查通过（未独立核验）"
+      "status": "pending",
+      "label": "估值与收盘日期不一致，暂停配置提示"
     },
     "basis": "CSI_PERF_PE_TTM_AND_DP1",
-    "pe_ttm": 9.38,
-    "pe_percentile_5y": 96.29,
-    "dividend_yield": 4.48,
+    "pe_ttm": 9.4,
+    "pe_percentile_5y": 96.58,
+    "dividend_yield": 4.49,
     "pb": null,
     "history_days": 1212,
-    "pe_as_of": "2026-12-08",
-    "dividend_as_of": "2026-12-08",
+    "pe_as_of": "2026-12-10",
+    "dividend_as_of": "2026-12-09",
     "dividend_history": {
-      "status": "recent_sample",
-      "percentile": 74.11,
+      "status": "missing_current",
+      "percentile": null,
       "percentile_5y": null,
-      "sample_days": 56,
+      "sample_days": 57,
       "start": "2026-09-22",
-      "end": "2026-12-08",
-      "as_of": "2026-12-08",
-      "label": "已采集样本 · 56个交易日（非5年分位）",
+      "end": "2026-12-09",
+      "as_of": "2026-12-09",
+      "label": "股息率当前值或统计日期不完整",
       "basis": "CSI_DP1_TOTAL_SHARES_PERCENT",
       "source": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/indicator/930955indicator.xls",
       "minimum_sample_days": 20,
@@ -60,10 +60,9 @@
       "history": "https://www.csindex.com.cn/#/indices/family/detail?indexCode=930955",
       "indicator": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/indicator/930955indicator.xls"
     },
-    "history_start": "2021-12-08",
-    "history_end": "2026-12-08",
-    "official_pe1": 9.36,
-    "official_channel_pe_difference_pct": 0.21
+    "history_start": "2021-12-10",
+    "history_end": "2026-12-10",
+    "official_pe1": 9.34
   },
   "strategy": {
     "pe_low_percentile": 30,
@@ -81,37 +80,27 @@
     "conditions": [
       {
         "label": "PE近5年分位≤30%",
-        "value": "96.29%",
+        "value": "96.58%",
         "met": false
       },
       {
         "label": "股息率≥4%",
-        "value": "4.48%",
+        "value": "4.49%",
         "met": true
       },
       {
         "label": "点位≤250日年线",
-        "value": "相对年线+2.35%",
+        "value": "相对年线+2.18%",
         "met": false
       }
     ],
     "manual_checks": "执行前确认长期闲置资金、能承受权益回撤、分红风险和基金费用/溢价；页面不知道你的真实仓位。",
-    "state": "wait",
-    "title": "估值尚未进入低位配置区",
-    "reason": "PE近5年分位96.29%，未达到≤30%的观察阈值；低于年线也不会单独触发买入。",
-    "action": "保留本次计划资金，等待估值改善；不根据单日涨跌改变长期持仓。"
+    "state": "paused",
+    "title": "官方估值数据不完整，暂缓新增配置",
+    "reason": "估值与收盘日期不一致，暂停配置提示",
+    "action": "等待官方估值日期与收盘日一致、历史长度充足后重新计算。"
   },
   "chart": [
-    {
-      "date": "2025-11-27",
-      "close": 12031.65,
-      "ma250": 11717.2
-    },
-    {
-      "date": "2025-11-28",
-      "close": 12043.48,
-      "ma250": 11718.94
-    },
     {
       "date": "2025-12-01",
       "close": 12135.23,
@@ -1351,6 +1340,16 @@
       "date": "2026-12-08",
       "close": 11938.79,
       "ma250": 11664.65
+    },
+    {
+      "date": "2026-12-09",
+      "close": 11878.0,
+      "ma250": 11664.03
+    },
+    {
+      "date": "2026-12-10",
+      "close": 11917.75,
+      "ma250": 11663.53
     }
   ],
   "sources": {
