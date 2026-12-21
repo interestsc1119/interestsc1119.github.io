@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-20",
-  "updated_at": "2026-12-20T09:16:12+08:00",
+  "date": "2026-12-21",
+  "updated_at": "2026-12-21T09:27:40+08:00",
   "index_data_as_of": "2026-12-18",
   "indices": [
     {
@@ -54,7 +54,7 @@
         "status": "verified",
         "label": "腾讯点位已核验",
         "source": "腾讯行情",
-        "difference_pct": 0.0,
+        "difference_pct": 0.1663,
         "quote_time": ""
       }
     },
@@ -109,7 +109,7 @@
         "status": "verified",
         "label": "腾讯点位已核验",
         "source": "腾讯行情",
-        "difference_pct": 0.0001,
+        "difference_pct": 0.0408,
         "quote_time": ""
       }
     },
@@ -164,7 +164,7 @@
         "status": "verified",
         "label": "腾讯点位已核验",
         "source": "腾讯行情",
-        "difference_pct": 0.0,
+        "difference_pct": 0.1636,
         "quote_time": ""
       }
     },
@@ -219,7 +219,7 @@
         "status": "verified",
         "label": "腾讯点位已核验",
         "source": "腾讯行情",
-        "difference_pct": 0.0,
+        "difference_pct": 0.2385,
         "quote_time": ""
       }
     },
@@ -275,7 +275,7 @@
         "label": "腾讯点位已核验",
         "source": "腾讯行情",
         "difference_pct": 0.0,
-        "quote_time": "2026/12/18 18:31:43"
+        "quote_time": "2026/12/21 09:12:31"
       }
     },
     {
