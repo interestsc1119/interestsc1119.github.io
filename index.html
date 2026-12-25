@@ -250,6 +250,13 @@
         .group-heading p { max-width: 560px; color: var(--muted); font-size: 0.9rem; }
 
         .fund-list { display: grid; gap: 16px; }
+        .history-review { margin-top: 22px; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+        .history-review summary { cursor: pointer; font-weight: 800; color: var(--ink); }
+        .history-review p, .history-review li { color: var(--muted); font-size: .83rem; margin: 8px 0; overflow-wrap: anywhere; }
+        .history-review-card { margin-top: 14px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; }
+        .history-review-card ul { padding-left: 22px; }
+        .history-review-card a { color: var(--green); }
+        .history-review-card small { color: var(--muted); font-size: .8rem; }
         .fund-card {
             padding: 22px;
             border: 1px solid var(--line);
@@ -436,7 +443,7 @@
             </div>
             <aside class="as-of-card" aria-label="数据日期">
                 <span class="eyebrow">Data as of</span>
-                <strong class="date">2026-12-24</strong>
+                <strong class="date">2026-12-25</strong>
                 <p>页面生成日期 2026-12-25。基金净值通常在交易日收盘后陆续披露，节假日会沿用最近可得数据。</p>
                 <span class="scope">中国大陆公募开放式基金（非个性化观察清单）</span>
             </aside>
@@ -451,9 +458,10 @@
         <main>
             <section class="briefing" aria-labelledby="briefing-title">
                 <div><span class="eyebrow">Today&apos;s briefing</span><h2 id="briefing-title">今日观察提示</h2></div>
-                <ul><li>本次从 970 只基金的排行候选中完成历史数据筛选，最终列出 15 只观察标的。</li>
+                <ul><li>本次修复单独重算稳健榜：读取263只债券基金排行候选，7只通过完整历史筛查并参与评分。均衡及进取档沿用上次日更（12月24日净值），候选池总数970为上次完整日更统计。各基金保留实际净值日。</li>
 <li>15 只基金的最新净值已通过东方财富与新浪双源同日校验；0 只因第二数据源日期稍晚同步而标记待确认。</li>
-<li>有 2 只基金触发短期涨幅偏快提示；高排名不等于适合立即申购，避免频繁申赎和追涨杀跌。</li></ul>
+<li>有 39 只稳健候选因历史异动或历史不足单独列入复核区，不参与同类评分。</li>
+<li>有 3 只基金触发短期涨幅偏快提示；高排名不等于适合立即申购，避免频繁申赎和追涨杀跌。</li></ul>
             </section>
 
             <section class="watchlist" id="watchlist">
@@ -475,24 +483,26 @@
         <div class="fund-card-top">
             <div class="fund-rank">01</div>
             <div class="fund-identity">
-                <div class="fund-kicker">债券型 · 016295</div>
-                <h3><a href="https://fund.eastmoney.com/016295.html" target="_blank" rel="noreferrer">新华利率债债券E</a></h3>
+                <div class="fund-kicker">债券型 · 004104</div>
+                <h3><a href="https://fund.eastmoney.com/004104.html" target="_blank" rel="noreferrer">中信保诚稳鑫债券A</a></h3>
             </div>
-            <div class="score" aria-label="同类综合得分 79.6">
-                <strong>79.6</strong><span>同类得分</span>
+            <div class="score" aria-label="同类综合得分 80.4">
+                <strong>80.4</strong><span>同类得分</span>
             </div>
         </div>
         <div class="tag-row">
             <span class="tag signal">分批观察</span>
             <span class="tag">较低历史波动</span>
-            <span class="tag verification verified">双源净值已核验</span>
+            <span class="tag verification verified">最新净值双源核验</span>
+            <span class="tag">三年历史异常筛查通过</span>
         </div>
-        <div class="metrics"><div class="metric positive"><span>近1年</span><strong>+3.3%</strong></div><div class="metric positive"><span>三年年化</span><strong>+26.5%</strong></div><div class="metric"><span>年化波动</span><strong>1.0%</strong></div><div class="metric negative"><span>近1年最大回撤</span><strong>-0.5%</strong></div><div class="metric"><span>上涨日占比</span><strong>61.1%</strong></div><div class="metric negative"><span>最新日涨跌</span><strong>-0.01%</strong></div></div>
+        <div class="metrics"><div class="metric positive"><span>近1年</span><strong>+6.4%</strong></div><div class="metric positive"><span>三年年化</span><strong>+4.9%</strong></div><div class="metric"><span>年化波动</span><strong>1.8%</strong></div><div class="metric negative"><span>样本最大回撤</span><strong>-0.7%</strong></div><div class="metric"><span>上涨日占比</span><strong>59.7%</strong></div><div class="metric negative"><span>最新日涨跌</span><strong>-0.04%</strong></div></div>
         <p class="observation"><strong>观察说明</strong>风险调整后表现位于候选前列，可纳入备选并继续核对持仓、基金经理与费用。</p>
         <div class="fund-footer">
-            <span>净值 1.4331 · 2026-12-24</span>
-            <span>申购状态以最新公告为准 · 参考费率 0.00%</span>
-            <a href="https://fund.eastmoney.com/016295.html" target="_blank" rel="noreferrer">查看基金资料 →</a>
+            <span>净值 1.2391 · 2026-12-25</span>
+            <span>申购状态以最新公告为准 · 参考费率 0.08%</span>
+            <span>风险样本：2025-11-20 至 2026-12-25</span>
+            <a href="https://fund.eastmoney.com/004104.html" target="_blank" rel="noreferrer">查看基金资料 →</a>
         </div>
     </article>
 
@@ -501,24 +511,26 @@
         <div class="fund-card-top">
             <div class="fund-rank">02</div>
             <div class="fund-identity">
-                <div class="fund-kicker">债券型 · 010768</div>
-                <h3><a href="https://fund.eastmoney.com/010768.html" target="_blank" rel="noreferrer">建信利率债策略纯债债券C</a></h3>
+                <div class="fund-kicker">债券型 · 009407</div>
+                <h3><a href="https://fund.eastmoney.com/009407.html" target="_blank" rel="noreferrer">格林泓远纯债A</a></h3>
             </div>
-            <div class="score" aria-label="同类综合得分 74.8">
-                <strong>74.8</strong><span>同类得分</span>
+            <div class="score" aria-label="同类综合得分 66.2">
+                <strong>66.2</strong><span>同类得分</span>
             </div>
         </div>
         <div class="tag-row">
             <span class="tag signal">分批观察</span>
             <span class="tag">较低历史波动</span>
-            <span class="tag verification verified">双源净值已核验</span>
+            <span class="tag verification verified">最新净值双源核验</span>
+            <span class="tag">三年历史异常筛查通过</span>
         </div>
-        <div class="metrics"><div class="metric positive"><span>近1年</span><strong>+3.2%</strong></div><div class="metric positive"><span>三年年化</span><strong>+12.6%</strong></div><div class="metric"><span>年化波动</span><strong>1.3%</strong></div><div class="metric negative"><span>近1年最大回撤</span><strong>-0.6%</strong></div><div class="metric"><span>上涨日占比</span><strong>60.4%</strong></div><div class="metric negative"><span>最新日涨跌</span><strong>-0.14%</strong></div></div>
+        <div class="metrics"><div class="metric positive"><span>近1年</span><strong>+9.1%</strong></div><div class="metric positive"><span>三年年化</span><strong>+5.7%</strong></div><div class="metric"><span>年化波动</span><strong>3.2%</strong></div><div class="metric negative"><span>样本最大回撤</span><strong>-1.4%</strong></div><div class="metric"><span>上涨日占比</span><strong>87.0%</strong></div><div class="metric negative"><span>最新日涨跌</span><strong>-0.29%</strong></div></div>
         <p class="observation"><strong>观察说明</strong>风险调整后表现位于候选前列，可纳入备选并继续核对持仓、基金经理与费用。</p>
         <div class="fund-footer">
-            <span>净值 1.4137 · 2026-12-24</span>
-            <span>申购状态以最新公告为准 · 参考费率 0.00%</span>
-            <a href="https://fund.eastmoney.com/010768.html" target="_blank" rel="noreferrer">查看基金资料 →</a>
+            <span>净值 1.1667 · 2026-12-24</span>
+            <span>申购状态以最新公告为准 · 参考费率 0.08%</span>
+            <span>风险样本：2025-11-20 至 2026-12-24</span>
+            <a href="https://fund.eastmoney.com/009407.html" target="_blank" rel="noreferrer">查看基金资料 →</a>
         </div>
     </article>
 
@@ -527,24 +539,26 @@
         <div class="fund-card-top">
             <div class="fund-rank">03</div>
             <div class="fund-identity">
-                <div class="fund-kicker">债券型 · 018275</div>
-                <h3><a href="https://fund.eastmoney.com/018275.html" target="_blank" rel="noreferrer">蜂巢丰嘉债券A</a></h3>
+                <div class="fund-kicker">债券型 · 003891</div>
+                <h3><a href="https://fund.eastmoney.com/003891.html" target="_blank" rel="noreferrer">汇安嘉裕纯债债券A</a></h3>
             </div>
-            <div class="score" aria-label="同类综合得分 60.6">
-                <strong>60.6</strong><span>同类得分</span>
+            <div class="score" aria-label="同类综合得分 60.2">
+                <strong>60.2</strong><span>同类得分</span>
             </div>
         </div>
         <div class="tag-row">
-            <span class="tag signal">分批观察</span>
+            <span class="tag signal">避免追高</span>
             <span class="tag">较低历史波动</span>
-            <span class="tag verification verified">双源净值已核验</span>
+            <span class="tag verification verified">最新净值双源核验</span>
+            <span class="tag">三年历史异常筛查通过</span>
         </div>
-        <div class="metrics"><div class="metric positive"><span>近1年</span><strong>+11.1%</strong></div><div class="metric positive"><span>三年年化</span><strong>+5.3%</strong></div><div class="metric"><span>年化波动</span><strong>3.9%</strong></div><div class="metric negative"><span>近1年最大回撤</span><strong>-1.4%</strong></div><div class="metric"><span>上涨日占比</span><strong>62.8%</strong></div><div class="metric negative"><span>最新日涨跌</span><strong>-0.18%</strong></div></div>
-        <p class="observation"><strong>观察说明</strong>风险调整后表现位于候选前列，可纳入备选并继续核对持仓、基金经理与费用。</p>
+        <div class="metrics"><div class="metric positive"><span>近1年</span><strong>+6.6%</strong></div><div class="metric positive"><span>三年年化</span><strong>+4.7%</strong></div><div class="metric"><span>年化波动</span><strong>3.5%</strong></div><div class="metric negative"><span>样本最大回撤</span><strong>-1.4%</strong></div><div class="metric"><span>上涨日占比</span><strong>77.4%</strong></div><div class="metric negative"><span>最新日涨跌</span><strong>-0.24%</strong></div></div>
+        <p class="observation"><strong>观察说明</strong>近期涨幅偏快，历史得分不代表未来表现；更适合等待波动回落后继续观察。</p>
         <div class="fund-footer">
-            <span>净值 1.2032 · 2026-12-24</span>
-            <span>申购状态以最新公告为准 · 参考费率 0.06%</span>
-            <a href="https://fund.eastmoney.com/018275.html" target="_blank" rel="noreferrer">查看基金资料 →</a>
+            <span>净值 1.0855 · 2026-12-24</span>
+            <span>申购状态以最新公告为准 · 参考费率 0.03%</span>
+            <span>风险样本：2025-11-20 至 2026-12-24</span>
+            <a href="https://fund.eastmoney.com/003891.html" target="_blank" rel="noreferrer">查看基金资料 →</a>
         </div>
     </article>
 
@@ -553,8 +567,8 @@
         <div class="fund-card-top">
             <div class="fund-rank">04</div>
             <div class="fund-identity">
-                <div class="fund-kicker">债券型 · 003809</div>
-                <h3><a href="https://fund.eastmoney.com/003809.html" target="_blank" rel="noreferrer">招商招顺纯债A</a></h3>
+                <div class="fund-kicker">债券型 · 003674</div>
+                <h3><a href="https://fund.eastmoney.com/003674.html" target="_blank" rel="noreferrer">融通通玺债券A</a></h3>
             </div>
             <div class="score" aria-label="同类综合得分 58.8">
                 <strong>58.8</strong><span>同类得分</span>
@@ -562,15 +576,17 @@
         </div>
         <div class="tag-row">
             <span class="tag signal">分批观察</span>
-            <span class="tag">中等历史波动</span>
-            <span class="tag verification verified">双源净值已核验</span>
+            <span class="tag">较低历史波动</span>
+            <span class="tag verification verified">最新净值双源核验</span>
+            <span class="tag">三年历史异常筛查通过</span>
         </div>
-        <div class="metrics"><div class="metric positive"><span>近1年</span><strong>+19.8%</strong></div><div class="metric positive"><span>三年年化</span><strong>+8.1%</strong></div><div class="metric"><span>年化波动</span><strong>17.6%</strong></div><div class="metric negative"><span>近1年最大回撤</span><strong>-0.5%</strong></div><div class="metric"><span>上涨日占比</span><strong>76.9%</strong></div><div class="metric positive"><span>最新日涨跌</span><strong>+0.01%</strong></div></div>
+        <div class="metrics"><div class="metric positive"><span>近1年</span><strong>+6.6%</strong></div><div class="metric positive"><span>三年年化</span><strong>+3.8%</strong></div><div class="metric"><span>年化波动</span><strong>2.6%</strong></div><div class="metric negative"><span>样本最大回撤</span><strong>-0.9%</strong></div><div class="metric"><span>上涨日占比</span><strong>57.8%</strong></div><div class="metric negative"><span>最新日涨跌</span><strong>-0.06%</strong></div></div>
         <p class="observation"><strong>观察说明</strong>风险调整后表现位于候选前列，可纳入备选并继续核对持仓、基金经理与费用。</p>
         <div class="fund-footer">
-            <span>净值 1.3786 · 2026-12-24</span>
+            <span>净值 1.0883 · 2026-12-25</span>
             <span>申购状态以最新公告为准 · 参考费率 0.08%</span>
-            <a href="https://fund.eastmoney.com/003809.html" target="_blank" rel="noreferrer">查看基金资料 →</a>
+            <span>风险样本：2025-11-20 至 2026-12-25</span>
+            <a href="https://fund.eastmoney.com/003674.html" target="_blank" rel="noreferrer">查看基金资料 →</a>
         </div>
     </article>
 
@@ -579,27 +595,303 @@
         <div class="fund-card-top">
             <div class="fund-rank">05</div>
             <div class="fund-identity">
-                <div class="fund-kicker">债券型 · 014259</div>
-                <h3><a href="https://fund.eastmoney.com/014259.html" target="_blank" rel="noreferrer">百嘉百兴纯债债券A</a></h3>
+                <div class="fund-kicker">债券型 · 016016</div>
+                <h3><a href="https://fund.eastmoney.com/016016.html" target="_blank" rel="noreferrer">长盛恒盛利率债A</a></h3>
             </div>
-            <div class="score" aria-label="同类综合得分 58.1">
-                <strong>58.1</strong><span>同类得分</span>
+            <div class="score" aria-label="同类综合得分 40.0">
+                <strong>40.0</strong><span>同类得分</span>
             </div>
         </div>
         <div class="tag-row">
             <span class="tag signal">分批观察</span>
-            <span class="tag">中低历史波动</span>
-            <span class="tag verification verified">双源净值已核验</span>
+            <span class="tag">较低历史波动</span>
+            <span class="tag verification verified">最新净值双源核验</span>
+            <span class="tag">三年历史异常筛查通过</span>
         </div>
-        <div class="metrics"><div class="metric positive"><span>近1年</span><strong>+12.3%</strong></div><div class="metric positive"><span>三年年化</span><strong>+5.2%</strong></div><div class="metric"><span>年化波动</span><strong>10.9%</strong></div><div class="metric negative"><span>近1年最大回撤</span><strong>-0.2%</strong></div><div class="metric"><span>上涨日占比</span><strong>71.1%</strong></div><div class="metric negative"><span>最新日涨跌</span><strong>-0.02%</strong></div></div>
+        <div class="metrics"><div class="metric positive"><span>近1年</span><strong>+8.1%</strong></div><div class="metric positive"><span>三年年化</span><strong>+4.4%</strong></div><div class="metric"><span>年化波动</span><strong>3.0%</strong></div><div class="metric negative"><span>样本最大回撤</span><strong>-2.3%</strong></div><div class="metric"><span>上涨日占比</span><strong>60.5%</strong></div><div class="metric negative"><span>最新日涨跌</span><strong>-0.06%</strong></div></div>
         <p class="observation"><strong>观察说明</strong>风险调整后表现位于候选前列，可纳入备选并继续核对持仓、基金经理与费用。</p>
         <div class="fund-footer">
-            <span>净值 1.1738 · 2026-12-24</span>
-            <span>申购状态以最新公告为准 · 参考费率 0.06%</span>
-            <a href="https://fund.eastmoney.com/014259.html" target="_blank" rel="noreferrer">查看基金资料 →</a>
+            <span>净值 1.1768 · 2026-12-24</span>
+            <span>申购状态以最新公告为准 · 参考费率 0.04%</span>
+            <span>风险样本：2025-11-20 至 2026-12-24</span>
+            <a href="https://fund.eastmoney.com/016016.html" target="_blank" rel="noreferrer">查看基金资料 →</a>
         </div>
     </article>
     </div>
+                <details class="history-review"><summary>历史数据复核区（39只，其中4只已确认大额赎回，不参与排名）</summary><p>保留原始收益；异常触发不等于已确认大额赎回。历史未独立验证。</p>
+        <article class="history-review-card">
+            <h3>招商招顺纯债A <small>003809</small></h3>
+            <div class="tag-row"><span class="tag verification pending">历史净值含大额赎回异动</span><span class="tag">暂不参与同类排名</span></div>
+            <p>原始收益保留，事件处于三年比较窗口内，暂不参与同类排名。</p>
+            <ul><li>事件日期 2026-01-27 · 净值日期 2026-01-28 <a href="https://www.cmfchina.com/web/fundnoticedetail/222376/index.html" target="_blank" rel="noreferrer">查看来源</a></li></ul>
+            <p>原始近1年：+19.8% · 原始三年年化：+8.1% · 净值日期：2026-12-25</p>
+        </article>
+        <article class="history-review-card">
+            <h3>百嘉百兴纯债债券A <small>014259</small></h3>
+            <div class="tag-row"><span class="tag verification pending">历史净值含大额赎回异动</span><span class="tag">暂不参与同类排名</span></div>
+            <p>原始收益保留，事件处于三年比较窗口内，暂不参与同类排名。</p>
+            <ul><li>事件日期 2026-10-12 · 净值日期 2026-10-13 · 日涨跌 +9.81% <a href="https://www.howbuy.com/fund/info/dtl/0142595581767.htm" target="_blank" rel="noreferrer">查看来源</a></li></ul>
+            <p>原始近1年：+12.3% · 原始三年年化：+5.2% · 净值日期：2026-12-25</p>
+        </article>
+        <article class="history-review-card">
+            <h3>新华利率债债券E <small>016295</small></h3>
+            <div class="tag-row"><span class="tag verification pending">历史净值含大额赎回异动</span><span class="tag">暂不参与同类排名</span></div>
+            <p>原始收益保留，事件处于三年比较窗口内，暂不参与同类排名。</p>
+            <ul><li>事件日期 2024-09-18 · 净值日期 2024-09-18 · 日涨跌 +87.13% <a href="https://fundf10.eastmoney.com/jjjz_016295.html" target="_blank" rel="noreferrer">查看来源</a></li></ul>
+            <p>原始近1年：+3.2% · 原始三年年化：+26.4% · 净值日期：2026-12-25</p>
+        </article>
+        <article class="history-review-card">
+            <h3>建信利率债策略纯债债券C <small>010768</small></h3>
+            <div class="tag-row"><span class="tag verification pending">历史净值含大额赎回异动</span><span class="tag">暂不参与同类排名</span></div>
+            <p>原始收益保留，事件处于三年比较窗口内，暂不参与同类排名。</p>
+            <ul><li>事件日期 2024-09-13 · 净值日期 2024-09-18 · 日涨跌 +32.46% <a href="https://notice.10jqka.com.cn/api/pdf/3249a9ed72cb4216.pdf#page=1" target="_blank" rel="noreferrer">查看来源</a></li></ul>
+            <p>原始近1年：+3.2% · 原始三年年化：+12.5% · 净值日期：2026-12-25</p>
+        </article>
+        <article class="history-review-card">
+            <h3>兴华安悦纯债A <small>016027</small></h3>
+            <div class="tag-row"><span class="tag verification pending">历史与排行日期不一致</span><span class="tag">暂不参与同类排名</span></div>
+            <p>待净值日期与排行日期同步。</p>
+
+            <p>原始近1年：+21.3% · 原始三年年化：+8.6% · 净值日期：2026-12-25</p>
+        </article>
+        <article class="history-review-card">
+            <h3>华泰保兴安悦债券A <small>007540</small></h3>
+            <div class="tag-row"><span class="tag verification pending">历史与排行日期不一致</span><span class="tag">暂不参与同类排名</span></div>
+            <p>待净值日期与排行日期同步。</p>
+
+            <p>原始近1年：+10.3% · 原始三年年化：+8.1% · 净值日期：2026-12-25</p>
+        </article>
+        <article class="history-review-card">
+            <h3>中信保诚稳悦债券A <small>004102</small></h3>
+            <div class="tag-row"><span class="tag verification pending">历史与排行日期不一致</span><span class="tag">暂不参与同类排名</span></div>
+            <p>待净值日期与排行日期同步。</p>
+
+            <p>原始近1年：+12.4% · 原始三年年化：+7.0% · 净值日期：2026-12-25</p>
+        </article>
+        <article class="history-review-card">
+            <h3>招商招顺纯债C <small>003810</small></h3>
+            <div class="tag-row"><span class="tag verification pending">历史净值异常待核查</span><span class="tag">暂不参与同类排名</span></div>
+            <p>达到异常复核线，原因未确认；不推定为大额赎回。</p>
+            <ul><li>净值日期 2026-01-28 · 日涨跌 +16.07% <a href="https://fundf10.eastmoney.com/jjjz_003810.html" target="_blank" rel="noreferrer">查看来源</a></li></ul>
+            <p>原始近1年：+19.6% · 原始三年年化：+7.8% · 净值日期：2026-12-25</p>
+        </article>
+        <article class="history-review-card">
+            <h3>华商稳定增利债券A <small>630009</small></h3>
+            <div class="tag-row"><span class="tag verification pending">历史与排行日期不一致</span><span class="tag">暂不参与同类排名</span></div>
+            <p>待净值日期与排行日期同步。</p>
+
+            <p>原始近1年：+17.9% · 原始三年年化：+10.9% · 净值日期：2026-12-25</p>
+        </article>
+        <article class="history-review-card">
+            <h3>华商稳健双利债券A <small>630007</small></h3>
+            <div class="tag-row"><span class="tag verification pending">历史与排行日期不一致</span><span class="tag">暂不参与同类排名</span></div>
+            <p>待净值日期与排行日期同步。</p>
+
+            <p>原始近1年：+12.8% · 原始三年年化：+8.0% · 净值日期：2026-12-25</p>
+        </article>
+        <article class="history-review-card">
+            <h3>蜂巢丰嘉债券A <small>018275</small></h3>
+            <div class="tag-row"><span class="tag verification pending">历史与排行日期不一致</span><span class="tag">暂不参与同类排名</span></div>
+            <p>待净值日期与排行日期同步。</p>
+
+            <p>原始近1年：+10.9% · 原始三年年化：+5.2% · 净值日期：2026-12-25</p>
+        </article>
+        <article class="history-review-card">
+            <h3>国泰双利债券A <small>020019</small></h3>
+            <div class="tag-row"><span class="tag verification pending">历史与排行日期不一致</span><span class="tag">暂不参与同类排名</span></div>
+            <p>待净值日期与排行日期同步。</p>
+
+            <p>原始近1年：+4.3% · 原始三年年化：+7.4% · 净值日期：2026-12-25</p>
+        </article>
+        <article class="history-review-card">
+            <h3>工银添慧债券A <small>006738</small></h3>
+            <div class="tag-row"><span class="tag verification pending">历史与排行日期不一致</span><span class="tag">暂不参与同类排名</span></div>
+            <p>待净值日期与排行日期同步。</p>
+
+            <p>原始近1年：+8.8% · 原始三年年化：+9.3% · 净值日期：2026-12-25</p>
+        </article>
+        <article class="history-review-card">
+            <h3>富荣富兴纯债A <small>004441</small></h3>
+            <div class="tag-row"><span class="tag verification pending">历史与排行日期不一致</span><span class="tag">暂不参与同类排名</span></div>
+            <p>待净值日期与排行日期同步。</p>
+
+            <p>原始近1年：+9.6% · 原始三年年化：+5.0% · 净值日期：2026-12-25</p>
+        </article>
+        <article class="history-review-card">
+            <h3>华商稳健双利债券B <small>630107</small></h3>
+            <div class="tag-row"><span class="tag verification pending">历史与排行日期不一致</span><span class="tag">暂不参与同类排名</span></div>
+            <p>待净值日期与排行日期同步。</p>
+
+            <p>原始近1年：+12.3% · 原始三年年化：+7.6% · 净值日期：2026-12-25</p>
+        </article>
+        <article class="history-review-card">
+            <h3>泰信汇盈债券A <small>014502</small></h3>
+            <div class="tag-row"><span class="tag verification pending">历史净值异常待核查</span><span class="tag">暂不参与同类排名</span></div>
+            <p>达到异常复核线，原因未确认；不推定为大额赎回。</p>
+            <ul><li>净值日期 2025-07-28 · 日涨跌 +27.75% <a href="https://fundf10.eastmoney.com/jjjz_014502.html" target="_blank" rel="noreferrer">查看来源</a></li></ul>
+            <p>原始近1年：+3.3% · 原始三年年化：+11.4% · 净值日期：2026-12-24</p>
+        </article>
+        <article class="history-review-card">
+            <h3>国金惠安利率债A <small>008798</small></h3>
+            <div class="tag-row"><span class="tag verification pending">历史与排行日期不一致</span><span class="tag">暂不参与同类排名</span></div>
+            <p>待净值日期与排行日期同步。</p>
+
+            <p>原始近1年：+8.2% · 原始三年年化：+5.2% · 净值日期：2026-12-25</p>
+        </article>
+        <article class="history-review-card">
+            <h3>方正富邦鸿远债券A <small>015908</small></h3>
+            <div class="tag-row"><span class="tag verification pending">历史与排行日期不一致</span><span class="tag">暂不参与同类排名</span></div>
+            <p>待净值日期与排行日期同步。</p>
+
+            <p>原始近1年：+7.4% · 原始三年年化：+4.9% · 净值日期：2026-12-25</p>
+        </article>
+        <article class="history-review-card">
+            <h3>同泰恒兴纯债A <small>009278</small></h3>
+            <div class="tag-row"><span class="tag verification pending">历史与排行日期不一致</span><span class="tag">暂不参与同类排名</span></div>
+            <p>待净值日期与排行日期同步。</p>
+
+            <p>原始近1年：+8.3% · 原始三年年化：+4.6% · 净值日期：2026-12-25</p>
+        </article>
+        <article class="history-review-card">
+            <h3>中信保诚稳鸿A <small>006011</small></h3>
+            <div class="tag-row"><span class="tag verification pending">历史与排行日期不一致</span><span class="tag">暂不参与同类排名</span></div>
+            <p>待净值日期与排行日期同步。</p>
+
+            <p>原始近1年：+9.6% · 原始三年年化：+4.5% · 净值日期：2026-12-25</p>
+        </article>
+        <article class="history-review-card">
+            <h3>华泰保兴尊利债券A <small>005908</small></h3>
+            <div class="tag-row"><span class="tag verification pending">历史与排行日期不一致</span><span class="tag">暂不参与同类排名</span></div>
+            <p>待净值日期与排行日期同步。</p>
+
+            <p>原始近1年：+3.6% · 原始三年年化：+8.7% · 净值日期：2026-12-25</p>
+        </article>
+        <article class="history-review-card">
+            <h3>金信民富债券A <small>020078</small></h3>
+            <div class="tag-row"><span class="tag verification pending">历史净值异常待核查</span><span class="tag">暂不参与同类排名</span></div>
+            <p>达到异常复核线，原因未确认；不推定为大额赎回。</p>
+            <ul><li>净值日期 2024-03-06 · 日涨跌 +49.71% <a href="https://fundf10.eastmoney.com/jjjz_020078.html" target="_blank" rel="noreferrer">查看来源</a></li></ul>
+            <p>原始近1年：+1.3% · 原始三年年化：+11.7% · 净值日期：2026-12-24</p>
+        </article>
+        <article class="history-review-card">
+            <h3>华夏双债债券A <small>000047</small></h3>
+            <div class="tag-row"><span class="tag verification pending">历史净值异常待核查</span><span class="tag">暂不参与同类排名</span></div>
+            <p>达到异常复核线，原因未确认；不推定为大额赎回。</p>
+            <ul><li>净值日期 2025-04-07 · 日涨跌 -3.05% <a href="https://fundf10.eastmoney.com/jjjz_000047.html" target="_blank" rel="noreferrer">查看来源</a></li></ul>
+            <p>原始近1年：+5.7% · 原始三年年化：+12.4% · 净值日期：2026-12-25</p>
+        </article>
+        <article class="history-review-card">
+            <h3>民生加银添润债券A <small>018604</small></h3>
+            <div class="tag-row"><span class="tag verification pending">历史与排行日期不一致</span><span class="tag">暂不参与同类排名</span></div>
+            <p>待净值日期与排行日期同步。</p>
+
+            <p>原始近1年：+8.4% · 原始三年年化：+5.9% · 净值日期：2026-12-25</p>
+        </article>
+        <article class="history-review-card">
+            <h3>安信聚利增强债券A <small>006839</small></h3>
+            <div class="tag-row"><span class="tag verification pending">历史与排行日期不一致</span><span class="tag">暂不参与同类排名</span></div>
+            <p>待净值日期与排行日期同步。</p>
+
+            <p>原始近1年：+3.5% · 原始三年年化：+9.2% · 净值日期：2026-12-25</p>
+        </article>
+        <article class="history-review-card">
+            <h3>安信聚利增强债券B <small>010053</small></h3>
+            <div class="tag-row"><span class="tag verification pending">历史与排行日期不一致</span><span class="tag">暂不参与同类排名</span></div>
+            <p>待净值日期与排行日期同步。</p>
+
+            <p>原始近1年：+3.5% · 原始三年年化：+9.2% · 净值日期：2026-12-25</p>
+        </article>
+        <article class="history-review-card">
+            <h3>蜂巢丰和债券A <small>013408</small></h3>
+            <div class="tag-row"><span class="tag verification pending">历史与排行日期不一致</span><span class="tag">暂不参与同类排名</span></div>
+            <p>待净值日期与排行日期同步。</p>
+
+            <p>原始近1年：+6.5% · 原始三年年化：+4.4% · 净值日期：2026-12-25</p>
+        </article>
+        <article class="history-review-card">
+            <h3>鹏华双债增利债券A <small>000054</small></h3>
+            <div class="tag-row"><span class="tag verification pending">历史与排行日期不一致</span><span class="tag">暂不参与同类排名</span></div>
+            <p>待净值日期与排行日期同步。</p>
+
+            <p>原始近1年：+5.6% · 原始三年年化：+5.5% · 净值日期：2026-12-25</p>
+        </article>
+        <article class="history-review-card">
+            <h3>德邦锐裕利率债债券A <small>010309</small></h3>
+            <div class="tag-row"><span class="tag verification pending">历史与排行日期不一致</span><span class="tag">暂不参与同类排名</span></div>
+            <p>待净值日期与排行日期同步。</p>
+
+            <p>原始近1年：+6.2% · 原始三年年化：+5.1% · 净值日期：2026-12-25</p>
+        </article>
+        <article class="history-review-card">
+            <h3>国金惠盈纯债A <small>006549</small></h3>
+            <div class="tag-row"><span class="tag verification pending">历史与排行日期不一致</span><span class="tag">暂不参与同类排名</span></div>
+            <p>待净值日期与排行日期同步。</p>
+
+            <p>原始近1年：+7.6% · 原始三年年化：+4.2% · 净值日期：2026-12-25</p>
+        </article>
+        <article class="history-review-card">
+            <h3>国联恒裕纯债C <small>005932</small></h3>
+            <div class="tag-row"><span class="tag verification pending">历史与排行日期不一致</span><span class="tag">暂不参与同类排名</span></div>
+            <p>待净值日期与排行日期同步。</p>
+
+            <p>原始近1年：+7.0% · 原始三年年化：+3.9% · 净值日期：2026-12-25</p>
+        </article>
+        <article class="history-review-card">
+            <h3>天弘多元收益债券A <small>010118</small></h3>
+            <div class="tag-row"><span class="tag verification pending">历史与排行日期不一致</span><span class="tag">暂不参与同类排名</span></div>
+            <p>待净值日期与排行日期同步。</p>
+
+            <p>原始近1年：+2.6% · 原始三年年化：+9.0% · 净值日期：2026-12-25</p>
+        </article>
+        <article class="history-review-card">
+            <h3>汇添富丰和纯债A <small>017459</small></h3>
+            <div class="tag-row"><span class="tag verification pending">历史与排行日期不一致</span><span class="tag">暂不参与同类排名</span></div>
+            <p>待净值日期与排行日期同步。</p>
+
+            <p>原始近1年：+8.6% · 原始三年年化：+2.8% · 净值日期：2026-12-25</p>
+        </article>
+        <article class="history-review-card">
+            <h3>恒生前海恒源臻利债券A <small>020069</small></h3>
+            <div class="tag-row"><span class="tag verification pending">历史与排行日期不一致</span><span class="tag">暂不参与同类排名</span></div>
+            <p>待净值日期与排行日期同步。</p>
+
+            <p>原始近1年：+1.7% · 原始三年年化：+15.3% · 净值日期：2026-12-25</p>
+        </article>
+        <article class="history-review-card">
+            <h3>永赢裕益债券A <small>006443</small></h3>
+            <div class="tag-row"><span class="tag verification pending">历史与排行日期不一致</span><span class="tag">暂不参与同类排名</span></div>
+            <p>待净值日期与排行日期同步。</p>
+
+            <p>原始近1年：+7.0% · 原始三年年化：+4.5% · 净值日期：2026-12-25</p>
+        </article>
+        <article class="history-review-card">
+            <h3>华商鸿盛纯债债券 <small>015523</small></h3>
+            <div class="tag-row"><span class="tag verification pending">历史与排行日期不一致</span><span class="tag">暂不参与同类排名</span></div>
+            <p>待净值日期与排行日期同步。</p>
+
+            <p>原始近1年：+6.5% · 原始三年年化：+4.1% · 净值日期：2026-12-25</p>
+        </article>
+        <article class="history-review-card">
+            <h3>国泰惠丰纯债债券A <small>007214</small></h3>
+            <div class="tag-row"><span class="tag verification pending">历史与排行日期不一致</span><span class="tag">暂不参与同类排名</span></div>
+            <p>待净值日期与排行日期同步。</p>
+
+            <p>原始近1年：+5.9% · 原始三年年化：+4.6% · 净值日期：2026-12-25</p>
+        </article>
+        <article class="history-review-card">
+            <h3>中欧诚悦债券A <small>019123</small></h3>
+            <div class="tag-row"><span class="tag verification pending">历史与排行日期不一致</span><span class="tag">暂不参与同类排名</span></div>
+            <p>待净值日期与排行日期同步。</p>
+
+            <p>原始近1年：+6.8% · 原始三年年化：+3.6% · 净值日期：2026-12-25</p>
+        </article>
+        <article class="history-review-card">
+            <h3>蜂巢添元纯债A <small>009252</small></h3>
+            <div class="tag-row"><span class="tag verification pending">历史与排行日期不一致</span><span class="tag">暂不参与同类排名</span></div>
+            <p>待净值日期与排行日期同步。</p>
+
+            <p>原始近1年：+6.3% · 原始三年年化：+4.0% · 净值日期：2026-12-25</p>
+        </article></details>
             </section>
 
 
@@ -623,13 +915,15 @@
         <div class="tag-row">
             <span class="tag signal">避免追高</span>
             <span class="tag">较高历史波动</span>
-            <span class="tag verification verified">双源净值已核验</span>
+            <span class="tag verification verified">最新净值双源核验</span>
+
         </div>
-        <div class="metrics"><div class="metric positive"><span>近1年</span><strong>+57.0%</strong></div><div class="metric positive"><span>三年年化</span><strong>+38.8%</strong></div><div class="metric"><span>年化波动</span><strong>32.4%</strong></div><div class="metric negative"><span>近1年最大回撤</span><strong>-20.3%</strong></div><div class="metric"><span>上涨日占比</span><strong>55.4%</strong></div><div class="metric positive"><span>最新日涨跌</span><strong>+2.16%</strong></div></div>
+        <div class="metrics"><div class="metric positive"><span>近1年</span><strong>+57.0%</strong></div><div class="metric positive"><span>三年年化</span><strong>+38.8%</strong></div><div class="metric"><span>年化波动</span><strong>32.4%</strong></div><div class="metric negative"><span>样本最大回撤</span><strong>-20.3%</strong></div><div class="metric"><span>上涨日占比</span><strong>55.4%</strong></div><div class="metric positive"><span>最新日涨跌</span><strong>+2.16%</strong></div></div>
         <p class="observation"><strong>观察说明</strong>近期涨幅偏快，历史得分不代表未来表现；更适合等待波动回落后继续观察。</p>
         <div class="fund-footer">
             <span>净值 3.2781 · 2026-12-24</span>
             <span>申购状态以最新公告为准 · 参考费率 0.15%</span>
+            <span>风险样本：最多400个自然日</span>
             <a href="https://fund.eastmoney.com/005682.html" target="_blank" rel="noreferrer">查看基金资料 →</a>
         </div>
     </article>
@@ -649,13 +943,15 @@
         <div class="tag-row">
             <span class="tag signal">高波动观察</span>
             <span class="tag">较高历史波动</span>
-            <span class="tag verification verified">双源净值已核验</span>
+            <span class="tag verification verified">最新净值双源核验</span>
+
         </div>
-        <div class="metrics"><div class="metric positive"><span>近1年</span><strong>+91.1%</strong></div><div class="metric positive"><span>三年年化</span><strong>+42.1%</strong></div><div class="metric"><span>年化波动</span><strong>34.9%</strong></div><div class="metric negative"><span>近1年最大回撤</span><strong>-22.6%</strong></div><div class="metric"><span>上涨日占比</span><strong>53.8%</strong></div><div class="metric positive"><span>最新日涨跌</span><strong>+0.65%</strong></div></div>
+        <div class="metrics"><div class="metric positive"><span>近1年</span><strong>+91.1%</strong></div><div class="metric positive"><span>三年年化</span><strong>+42.1%</strong></div><div class="metric"><span>年化波动</span><strong>34.9%</strong></div><div class="metric negative"><span>样本最大回撤</span><strong>-22.6%</strong></div><div class="metric"><span>上涨日占比</span><strong>53.8%</strong></div><div class="metric positive"><span>最新日涨跌</span><strong>+0.65%</strong></div></div>
         <p class="observation"><strong>观察说明</strong>历史最大回撤较深，只适合能承受相应本金波动、且投资期限较长的观察者。</p>
         <div class="fund-footer">
             <span>净值 7.1395 · 2026-12-24</span>
             <span>申购状态以最新公告为准 · 参考费率 0.15%</span>
+            <span>风险样本：最多400个自然日</span>
             <a href="https://fund.eastmoney.com/002910.html" target="_blank" rel="noreferrer">查看基金资料 →</a>
         </div>
     </article>
@@ -675,13 +971,15 @@
         <div class="tag-row">
             <span class="tag signal">避免追高</span>
             <span class="tag">较高历史波动</span>
-            <span class="tag verification verified">双源净值已核验</span>
+            <span class="tag verification verified">最新净值双源核验</span>
+
         </div>
-        <div class="metrics"><div class="metric positive"><span>近1年</span><strong>+56.2%</strong></div><div class="metric positive"><span>三年年化</span><strong>+34.7%</strong></div><div class="metric"><span>年化波动</span><strong>42.9%</strong></div><div class="metric negative"><span>近1年最大回撤</span><strong>-29.5%</strong></div><div class="metric"><span>上涨日占比</span><strong>54.3%</strong></div><div class="metric positive"><span>最新日涨跌</span><strong>+7.42%</strong></div></div>
+        <div class="metrics"><div class="metric positive"><span>近1年</span><strong>+56.2%</strong></div><div class="metric positive"><span>三年年化</span><strong>+34.7%</strong></div><div class="metric"><span>年化波动</span><strong>42.9%</strong></div><div class="metric negative"><span>样本最大回撤</span><strong>-29.5%</strong></div><div class="metric"><span>上涨日占比</span><strong>54.3%</strong></div><div class="metric positive"><span>最新日涨跌</span><strong>+7.42%</strong></div></div>
         <p class="observation"><strong>观察说明</strong>近期涨幅偏快，历史得分不代表未来表现；更适合等待波动回落后继续观察。</p>
         <div class="fund-footer">
             <span>净值 2.1062 · 2026-12-24</span>
             <span>申购状态以最新公告为准 · 参考费率 0.15%</span>
+            <span>风险样本：最多400个自然日</span>
             <a href="https://fund.eastmoney.com/016605.html" target="_blank" rel="noreferrer">查看基金资料 →</a>
         </div>
     </article>
@@ -701,13 +999,15 @@
         <div class="tag-row">
             <span class="tag signal">高波动观察</span>
             <span class="tag">较高历史波动</span>
-            <span class="tag verification verified">双源净值已核验</span>
+            <span class="tag verification verified">最新净值双源核验</span>
+
         </div>
-        <div class="metrics"><div class="metric positive"><span>近1年</span><strong>+41.3%</strong></div><div class="metric positive"><span>三年年化</span><strong>+32.0%</strong></div><div class="metric"><span>年化波动</span><strong>40.1%</strong></div><div class="metric negative"><span>近1年最大回撤</span><strong>-33.5%</strong></div><div class="metric"><span>上涨日占比</span><strong>55.5%</strong></div><div class="metric positive"><span>最新日涨跌</span><strong>+0.37%</strong></div></div>
+        <div class="metrics"><div class="metric positive"><span>近1年</span><strong>+41.3%</strong></div><div class="metric positive"><span>三年年化</span><strong>+32.0%</strong></div><div class="metric"><span>年化波动</span><strong>40.1%</strong></div><div class="metric negative"><span>样本最大回撤</span><strong>-33.5%</strong></div><div class="metric"><span>上涨日占比</span><strong>55.5%</strong></div><div class="metric positive"><span>最新日涨跌</span><strong>+0.37%</strong></div></div>
         <p class="observation"><strong>观察说明</strong>历史最大回撤较深，只适合能承受相应本金波动、且投资期限较长的观察者。</p>
         <div class="fund-footer">
             <span>净值 2.9980 · 2026-12-24</span>
             <span>申购状态以最新公告为准 · 参考费率 0.15%</span>
+            <span>风险样本：最多400个自然日</span>
             <a href="https://fund.eastmoney.com/519172.html" target="_blank" rel="noreferrer">查看基金资料 →</a>
         </div>
     </article>
@@ -727,17 +1027,20 @@
         <div class="tag-row">
             <span class="tag signal">高波动观察</span>
             <span class="tag">较高历史波动</span>
-            <span class="tag verification verified">双源净值已核验</span>
+            <span class="tag verification verified">最新净值双源核验</span>
+
         </div>
-        <div class="metrics"><div class="metric positive"><span>近1年</span><strong>+37.9%</strong></div><div class="metric positive"><span>三年年化</span><strong>+40.6%</strong></div><div class="metric"><span>年化波动</span><strong>42.3%</strong></div><div class="metric negative"><span>近1年最大回撤</span><strong>-40.3%</strong></div><div class="metric"><span>上涨日占比</span><strong>53.2%</strong></div><div class="metric positive"><span>最新日涨跌</span><strong>+0.70%</strong></div></div>
+        <div class="metrics"><div class="metric positive"><span>近1年</span><strong>+37.9%</strong></div><div class="metric positive"><span>三年年化</span><strong>+40.6%</strong></div><div class="metric"><span>年化波动</span><strong>42.3%</strong></div><div class="metric negative"><span>样本最大回撤</span><strong>-40.3%</strong></div><div class="metric"><span>上涨日占比</span><strong>53.2%</strong></div><div class="metric positive"><span>最新日涨跌</span><strong>+0.70%</strong></div></div>
         <p class="observation"><strong>观察说明</strong>历史最大回撤较深，只适合能承受相应本金波动、且投资期限较长的观察者。</p>
         <div class="fund-footer">
             <span>净值 2.2954 · 2026-12-24</span>
             <span>申购状态以最新公告为准 · 参考费率 0.15%</span>
+            <span>风险样本：最多400个自然日</span>
             <a href="https://fund.eastmoney.com/013107.html" target="_blank" rel="noreferrer">查看基金资料 →</a>
         </div>
     </article>
     </div>
+
             </section>
 
 
@@ -761,13 +1064,15 @@
         <div class="tag-row">
             <span class="tag signal">等待企稳</span>
             <span class="tag">中等历史波动</span>
-            <span class="tag verification verified">双源净值已核验</span>
+            <span class="tag verification verified">最新净值双源核验</span>
+
         </div>
-        <div class="metrics"><div class="metric positive"><span>近1年</span><strong>+17.4%</strong></div><div class="metric positive"><span>三年年化</span><strong>+22.4%</strong></div><div class="metric"><span>年化波动</span><strong>15.1%</strong></div><div class="metric negative"><span>近1年最大回撤</span><strong>-6.1%</strong></div><div class="metric"><span>上涨日占比</span><strong>55.3%</strong></div><div class="metric negative"><span>最新日涨跌</span><strong>-0.24%</strong></div></div>
+        <div class="metrics"><div class="metric positive"><span>近1年</span><strong>+17.4%</strong></div><div class="metric positive"><span>三年年化</span><strong>+22.4%</strong></div><div class="metric"><span>年化波动</span><strong>15.1%</strong></div><div class="metric negative"><span>样本最大回撤</span><strong>-6.1%</strong></div><div class="metric"><span>上涨日占比</span><strong>55.3%</strong></div><div class="metric negative"><span>最新日涨跌</span><strong>-0.24%</strong></div></div>
         <p class="observation"><strong>观察说明</strong>中期趋势尚未改善，不宜仅因长期排名靠前而作出仓促决定。</p>
         <div class="fund-footer">
             <span>净值 2.1160 · 2026-12-24</span>
             <span>申购状态以最新公告为准 · 参考费率 0.15%</span>
+            <span>风险样本：最多400个自然日</span>
             <a href="https://fund.eastmoney.com/001162.html" target="_blank" rel="noreferrer">查看基金资料 →</a>
         </div>
     </article>
@@ -787,13 +1092,15 @@
         <div class="tag-row">
             <span class="tag signal">分批观察</span>
             <span class="tag">中等历史波动</span>
-            <span class="tag verification verified">双源净值已核验</span>
+            <span class="tag verification verified">最新净值双源核验</span>
+
         </div>
-        <div class="metrics"><div class="metric positive"><span>近1年</span><strong>+11.2%</strong></div><div class="metric positive"><span>三年年化</span><strong>+20.3%</strong></div><div class="metric"><span>年化波动</span><strong>14.1%</strong></div><div class="metric negative"><span>近1年最大回撤</span><strong>-12.9%</strong></div><div class="metric"><span>上涨日占比</span><strong>48.7%</strong></div><div class="metric negative"><span>最新日涨跌</span><strong>-0.25%</strong></div></div>
+        <div class="metrics"><div class="metric positive"><span>近1年</span><strong>+11.2%</strong></div><div class="metric positive"><span>三年年化</span><strong>+20.3%</strong></div><div class="metric"><span>年化波动</span><strong>14.1%</strong></div><div class="metric negative"><span>样本最大回撤</span><strong>-12.9%</strong></div><div class="metric"><span>上涨日占比</span><strong>48.7%</strong></div><div class="metric negative"><span>最新日涨跌</span><strong>-0.25%</strong></div></div>
         <p class="observation"><strong>观察说明</strong>风险调整后表现位于候选前列，可纳入备选并继续核对持仓、基金经理与费用。</p>
         <div class="fund-footer">
             <span>净值 1.8685 · 2026-12-24</span>
             <span>申购状态以最新公告为准 · 参考费率 0.10%</span>
+            <span>风险样本：最多400个自然日</span>
             <a href="https://fund.eastmoney.com/161723.html" target="_blank" rel="noreferrer">查看基金资料 →</a>
         </div>
     </article>
@@ -813,13 +1120,15 @@
         <div class="tag-row">
             <span class="tag signal">高波动观察</span>
             <span class="tag">较高历史波动</span>
-            <span class="tag verification verified">双源净值已核验</span>
+            <span class="tag verification verified">最新净值双源核验</span>
+
         </div>
-        <div class="metrics"><div class="metric positive"><span>近1年</span><strong>+53.5%</strong></div><div class="metric positive"><span>三年年化</span><strong>+38.5%</strong></div><div class="metric"><span>年化波动</span><strong>42.8%</strong></div><div class="metric negative"><span>近1年最大回撤</span><strong>-37.0%</strong></div><div class="metric"><span>上涨日占比</span><strong>51.3%</strong></div><div class="metric positive"><span>最新日涨跌</span><strong>+0.65%</strong></div></div>
+        <div class="metrics"><div class="metric positive"><span>近1年</span><strong>+53.5%</strong></div><div class="metric positive"><span>三年年化</span><strong>+38.5%</strong></div><div class="metric"><span>年化波动</span><strong>42.8%</strong></div><div class="metric negative"><span>样本最大回撤</span><strong>-37.0%</strong></div><div class="metric"><span>上涨日占比</span><strong>51.3%</strong></div><div class="metric positive"><span>最新日涨跌</span><strong>+0.65%</strong></div></div>
         <p class="observation"><strong>观察说明</strong>历史最大回撤较深，只适合能承受相应本金波动、且投资期限较长的观察者。</p>
         <div class="fund-footer">
             <span>净值 4.6659 · 2026-12-24</span>
             <span>申购状态以最新公告为准 · 参考费率 0.15%</span>
+            <span>风险样本：最多400个自然日</span>
             <a href="https://fund.eastmoney.com/002289.html" target="_blank" rel="noreferrer">查看基金资料 →</a>
         </div>
     </article>
@@ -839,13 +1148,15 @@
         <div class="tag-row">
             <span class="tag signal">分批观察</span>
             <span class="tag">中等历史波动</span>
-            <span class="tag verification verified">双源净值已核验</span>
+            <span class="tag verification verified">最新净值双源核验</span>
+
         </div>
-        <div class="metrics"><div class="metric positive"><span>近1年</span><strong>+11.5%</strong></div><div class="metric positive"><span>三年年化</span><strong>+20.2%</strong></div><div class="metric"><span>年化波动</span><strong>14.1%</strong></div><div class="metric negative"><span>近1年最大回撤</span><strong>-13.0%</strong></div><div class="metric"><span>上涨日占比</span><strong>48.9%</strong></div><div class="metric negative"><span>最新日涨跌</span><strong>-0.24%</strong></div></div>
+        <div class="metrics"><div class="metric positive"><span>近1年</span><strong>+11.5%</strong></div><div class="metric positive"><span>三年年化</span><strong>+20.2%</strong></div><div class="metric"><span>年化波动</span><strong>14.1%</strong></div><div class="metric negative"><span>样本最大回撤</span><strong>-13.0%</strong></div><div class="metric"><span>上涨日占比</span><strong>48.9%</strong></div><div class="metric negative"><span>最新日涨跌</span><strong>-0.24%</strong></div></div>
         <p class="observation"><strong>观察说明</strong>风险调整后表现位于候选前列，可纳入备选并继续核对持仓、基金经理与费用。</p>
         <div class="fund-footer">
             <span>净值 1.4695 · 2026-12-24</span>
             <span>申购状态以最新公告为准 · 参考费率 0.12%</span>
+            <span>风险样本：最多400个自然日</span>
             <a href="https://fund.eastmoney.com/004597.html" target="_blank" rel="noreferrer">查看基金资料 →</a>
         </div>
     </article>
@@ -865,17 +1176,20 @@
         <div class="tag-row">
             <span class="tag signal">分批观察</span>
             <span class="tag">中等历史波动</span>
-            <span class="tag verification verified">双源净值已核验</span>
+            <span class="tag verification verified">最新净值双源核验</span>
+
         </div>
-        <div class="metrics"><div class="metric positive"><span>近1年</span><strong>+20.6%</strong></div><div class="metric positive"><span>三年年化</span><strong>+24.0%</strong></div><div class="metric"><span>年化波动</span><strong>23.6%</strong></div><div class="metric negative"><span>近1年最大回撤</span><strong>-19.8%</strong></div><div class="metric"><span>上涨日占比</span><strong>53.6%</strong></div><div class="metric positive"><span>最新日涨跌</span><strong>+0.09%</strong></div></div>
+        <div class="metrics"><div class="metric positive"><span>近1年</span><strong>+20.6%</strong></div><div class="metric positive"><span>三年年化</span><strong>+24.0%</strong></div><div class="metric"><span>年化波动</span><strong>23.6%</strong></div><div class="metric negative"><span>样本最大回撤</span><strong>-19.8%</strong></div><div class="metric"><span>上涨日占比</span><strong>53.6%</strong></div><div class="metric positive"><span>最新日涨跌</span><strong>+0.09%</strong></div></div>
         <p class="observation"><strong>观察说明</strong>风险调整后表现位于候选前列，可纳入备选并继续核对持仓、基金经理与费用。</p>
         <div class="fund-footer">
             <span>净值 3.0148 · 2026-12-24</span>
             <span>申购状态以最新公告为准 · 参考费率 0.15%</span>
+            <span>风险样本：最多400个自然日</span>
             <a href="https://fund.eastmoney.com/003145.html" target="_blank" rel="noreferrer">查看基金资料 →</a>
         </div>
     </article>
     </div>
+
             </section>
 
             </section>
@@ -883,7 +1197,7 @@
             <section class="history" id="history">
                 <span class="eyebrow">Thirty-day context</span>
                 <h2>观察清单平均得分</h2>
-                <p class="history-copy">记录每天各档入选基金的平均同类得分。得分回落说明候选的历史风险调整表现减弱，不代表市场涨跌预测。</p>
+                <p class="history-copy">记录每天各档入选基金的平均同类得分。分数受候选范围与筛选方法影响，不代表市场涨跌预测。稳健榜自2026-12-25起加入三年历史异动筛查；此前得分不可直接横向比较。</p>
                 <div class="chart-card">
                     <div class="chart-legend">
                         <span class="legend-item"><i class="legend-dot" style="background:#1e6f54"></i>稳健观察</span>
@@ -901,7 +1215,8 @@
                 <div class="method-grid">
                     <article class="method-card"><span class="number">01</span><h3>先做可比性筛选</h3><p>限定中国大陆公募开放式基金，要求至少 3 年历史；排除定开、持有期、封闭与养老产品，并合并常见 A/C 份额。</p></article>
                     <article class="method-card"><span class="number">02</span><h3>收益与风险同时计分</h3><p>收益、三年年化表现、最大回撤、波动率与上涨日占比的同类相对分位；满分100分。短期涨幅超过档位阈值会扣分并触发“避免追高”。</p></article>
-                    <article class="method-card"><span class="number">03</span><h3>关键净值交叉校验</h3><p>排行和历史净值来自天天基金/东方财富，最新单位净值由新浪财经独立交叉校验。同日差异超过 1% 的候选不会进入今日清单。</p></article>
+                    <article class="method-card"><span class="number">03</span><h3>关键净值交叉校验</h3><p>排行和历史净值来自天天基金/东方财富，最新单位净值由新浪财经独立交叉校验。同日差异超过 1% 的候选不会进入今日清单。该核验不验证历史收益形态。</p></article>
+                    <article class="method-card"><span class="number">04</span><h3>稳健历史质量筛查</h3><p>稳健候选检查三年实际日收益，已证实大额赎回、待核查异常或历史不足单列，不参与同类评分。异常复核线为单日绝对涨跌≥3%，不是赎回认定依据。风险指标仍使用最多400个自然日，属于历史样本而非严格近一年。</p></article>
                 </div>
                 <div class="disclaimer">
                     <h3>重要风险提示</h3>
@@ -916,7 +1231,7 @@
     </div>
 
     <script>
-        const historyData = [{"date": "2026-11-24", "data_as_of": "2026-11-23", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 67.2, "balanced": 71.0, "growth": 66.4}, "average_return_1y": 36.69}, {"date": "2026-11-25", "data_as_of": "2026-11-24", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 66.9, "balanced": 71.0, "growth": 65.8}, "average_return_1y": 35.14}, {"date": "2026-11-26", "data_as_of": "2026-11-25", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 67.5, "balanced": 69.5, "growth": 65.0}, "average_return_1y": 28.46}, {"date": "2026-11-27", "data_as_of": "2026-11-26", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 67.5, "balanced": 69.3, "growth": 65.5}, "average_return_1y": 27.85}, {"date": "2026-11-28", "data_as_of": "2026-11-27", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 65.3, "balanced": 73.0, "growth": 71.0}, "average_return_1y": 35.93}, {"date": "2026-11-29", "data_as_of": "2026-11-27", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 64.9, "balanced": 72.9, "growth": 71.6}, "average_return_1y": 35.48}, {"date": "2026-11-30", "data_as_of": "2026-11-27", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 64.9, "balanced": 72.9, "growth": 71.6}, "average_return_1y": 35.48}, {"date": "2026-12-01", "data_as_of": "2026-11-30", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 66.7, "balanced": 67.7, "growth": 70.4}, "average_return_1y": 40.3}, {"date": "2026-12-03", "data_as_of": "2026-12-02", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 65.8, "balanced": 69.4, "growth": 69.6}, "average_return_1y": 40.33}, {"date": "2026-12-04", "data_as_of": "2026-12-03", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 65.3, "balanced": 68.7, "growth": 70.1}, "average_return_1y": 41.72}, {"date": "2026-12-05", "data_as_of": "2026-12-04", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 65.4, "balanced": 68.2, "growth": 69.7}, "average_return_1y": 35.68}, {"date": "2026-12-06", "data_as_of": "2026-12-04", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 65.5, "balanced": 68.1, "growth": 68.0}, "average_return_1y": 35.68}, {"date": "2026-12-07", "data_as_of": "2026-12-04", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 65.5, "balanced": 68.1, "growth": 68.0}, "average_return_1y": 35.68}, {"date": "2026-12-08", "data_as_of": "2026-12-07", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 64.1, "balanced": 69.5, "growth": 67.9}, "average_return_1y": 35.25}, {"date": "2026-12-09", "data_as_of": "2026-12-08", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 64.4, "balanced": 67.5, "growth": 66.1}, "average_return_1y": 35.03}, {"date": "2026-12-10", "data_as_of": "2026-12-09", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 64.2, "balanced": 66.7, "growth": 65.8}, "average_return_1y": 37.06}, {"date": "2026-12-11", "data_as_of": "2026-12-11", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 64.0, "balanced": 66.2, "growth": 66.5}, "average_return_1y": 35.37}, {"date": "2026-12-12", "data_as_of": "2026-12-11", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 65.7, "balanced": 69.4, "growth": 65.6}, "average_return_1y": 34.74}, {"date": "2026-12-13", "data_as_of": "2026-12-11", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 65.7, "balanced": 69.2, "growth": 65.4}, "average_return_1y": 34.74}, {"date": "2026-12-14", "data_as_of": "2026-12-11", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 65.7, "balanced": 69.2, "growth": 65.4}, "average_return_1y": 34.74}, {"date": "2026-12-16", "data_as_of": "2026-12-15", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 63.6, "balanced": 68.2, "growth": 67.7}, "average_return_1y": 35.94}, {"date": "2026-12-17", "data_as_of": "2026-12-16", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 65.7, "balanced": 68.1, "growth": 66.6}, "average_return_1y": 38.01}, {"date": "2026-12-18", "data_as_of": "2026-12-17", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 66.1, "balanced": 69.4, "growth": 66.4}, "average_return_1y": 35.89}, {"date": "2026-12-19", "data_as_of": "2026-12-18", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 65.7, "balanced": 67.9, "growth": 64.7}, "average_return_1y": 34.24}, {"date": "2026-12-20", "data_as_of": "2026-12-18", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 65.7, "balanced": 67.9, "growth": 64.7}, "average_return_1y": 34.24}, {"date": "2026-12-21", "data_as_of": "2026-12-18", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 65.7, "balanced": 67.9, "growth": 64.7}, "average_return_1y": 34.24}, {"date": "2026-12-22", "data_as_of": "2026-12-21", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 66.0, "balanced": 69.9, "growth": 65.8}, "average_return_1y": 33.98}, {"date": "2026-12-23", "data_as_of": "2026-12-22", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 66.3, "balanced": 71.8, "growth": 63.3}, "average_return_1y": 30.92}, {"date": "2026-12-24", "data_as_of": "2026-12-23", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 66.1, "balanced": 72.4, "growth": 62.9}, "average_return_1y": 26.73}, {"date": "2026-12-25", "data_as_of": "2026-12-24", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 66.4, "balanced": 71.2, "growth": 62.0}, "average_return_1y": 29.83}];
+        const historyData = [{"date": "2026-11-24", "data_as_of": "2026-11-23", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 67.2, "balanced": 71.0, "growth": 66.4}, "average_return_1y": 36.69}, {"date": "2026-11-25", "data_as_of": "2026-11-24", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 66.9, "balanced": 71.0, "growth": 65.8}, "average_return_1y": 35.14}, {"date": "2026-11-26", "data_as_of": "2026-11-25", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 67.5, "balanced": 69.5, "growth": 65.0}, "average_return_1y": 28.46}, {"date": "2026-11-27", "data_as_of": "2026-11-26", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 67.5, "balanced": 69.3, "growth": 65.5}, "average_return_1y": 27.85}, {"date": "2026-11-28", "data_as_of": "2026-11-27", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 65.3, "balanced": 73.0, "growth": 71.0}, "average_return_1y": 35.93}, {"date": "2026-11-29", "data_as_of": "2026-11-27", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 64.9, "balanced": 72.9, "growth": 71.6}, "average_return_1y": 35.48}, {"date": "2026-11-30", "data_as_of": "2026-11-27", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 64.9, "balanced": 72.9, "growth": 71.6}, "average_return_1y": 35.48}, {"date": "2026-12-01", "data_as_of": "2026-11-30", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 66.7, "balanced": 67.7, "growth": 70.4}, "average_return_1y": 40.3}, {"date": "2026-12-03", "data_as_of": "2026-12-02", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 65.8, "balanced": 69.4, "growth": 69.6}, "average_return_1y": 40.33}, {"date": "2026-12-04", "data_as_of": "2026-12-03", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 65.3, "balanced": 68.7, "growth": 70.1}, "average_return_1y": 41.72}, {"date": "2026-12-05", "data_as_of": "2026-12-04", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 65.4, "balanced": 68.2, "growth": 69.7}, "average_return_1y": 35.68}, {"date": "2026-12-06", "data_as_of": "2026-12-04", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 65.5, "balanced": 68.1, "growth": 68.0}, "average_return_1y": 35.68}, {"date": "2026-12-07", "data_as_of": "2026-12-04", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 65.5, "balanced": 68.1, "growth": 68.0}, "average_return_1y": 35.68}, {"date": "2026-12-08", "data_as_of": "2026-12-07", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 64.1, "balanced": 69.5, "growth": 67.9}, "average_return_1y": 35.25}, {"date": "2026-12-09", "data_as_of": "2026-12-08", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 64.4, "balanced": 67.5, "growth": 66.1}, "average_return_1y": 35.03}, {"date": "2026-12-10", "data_as_of": "2026-12-09", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 64.2, "balanced": 66.7, "growth": 65.8}, "average_return_1y": 37.06}, {"date": "2026-12-11", "data_as_of": "2026-12-11", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 64.0, "balanced": 66.2, "growth": 66.5}, "average_return_1y": 35.37}, {"date": "2026-12-12", "data_as_of": "2026-12-11", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 65.7, "balanced": 69.4, "growth": 65.6}, "average_return_1y": 34.74}, {"date": "2026-12-13", "data_as_of": "2026-12-11", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 65.7, "balanced": 69.2, "growth": 65.4}, "average_return_1y": 34.74}, {"date": "2026-12-14", "data_as_of": "2026-12-11", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 65.7, "balanced": 69.2, "growth": 65.4}, "average_return_1y": 34.74}, {"date": "2026-12-16", "data_as_of": "2026-12-15", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 63.6, "balanced": 68.2, "growth": 67.7}, "average_return_1y": 35.94}, {"date": "2026-12-17", "data_as_of": "2026-12-16", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 65.7, "balanced": 68.1, "growth": 66.6}, "average_return_1y": 38.01}, {"date": "2026-12-18", "data_as_of": "2026-12-17", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 66.1, "balanced": 69.4, "growth": 66.4}, "average_return_1y": 35.89}, {"date": "2026-12-19", "data_as_of": "2026-12-18", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 65.7, "balanced": 67.9, "growth": 64.7}, "average_return_1y": 34.24}, {"date": "2026-12-20", "data_as_of": "2026-12-18", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 65.7, "balanced": 67.9, "growth": 64.7}, "average_return_1y": 34.24}, {"date": "2026-12-21", "data_as_of": "2026-12-18", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 65.7, "balanced": 67.9, "growth": 64.7}, "average_return_1y": 34.24}, {"date": "2026-12-22", "data_as_of": "2026-12-21", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 66.0, "balanced": 69.9, "growth": 65.8}, "average_return_1y": 33.98}, {"date": "2026-12-23", "data_as_of": "2026-12-22", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 66.3, "balanced": 71.8, "growth": 63.3}, "average_return_1y": 30.92}, {"date": "2026-12-24", "data_as_of": "2026-12-23", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 66.1, "balanced": 72.4, "growth": 62.9}, "average_return_1y": 26.73}, {"date": "2026-12-25", "data_as_of": "2026-12-25", "shortlisted_count": 15, "verified_count": 15, "scores": {"stable": 61.1, "balanced": 71.2, "growth": 62.0}, "stable_scoring_version": 2, "average_return_1y": 28.96, "partial_refresh": true, "refresh_scope": "stable_only"}];
 
         document.querySelectorAll(".tab-btn").forEach((button) => {
             button.addEventListener("click", () => {

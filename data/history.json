@@ -349,14 +349,17 @@
   },
   {
     "date": "2026-12-25",
-    "data_as_of": "2026-12-24",
+    "data_as_of": "2026-12-25",
     "shortlisted_count": 15,
     "verified_count": 15,
     "scores": {
-      "stable": 66.4,
+      "stable": 61.1,
       "balanced": 71.2,
       "growth": 62.0
     },
-    "average_return_1y": 29.83
+    "stable_scoring_version": 2,
+    "average_return_1y": 28.96,
+    "partial_refresh": true,
+    "refresh_scope": "stable_only"
   }
 ]

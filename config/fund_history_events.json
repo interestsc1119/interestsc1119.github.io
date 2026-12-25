@@ -1,0 +1,40 @@
+{
+  "stable_daily_review_threshold_pct": 3.0,
+  "events": [
+    {
+      "code": "016295",
+      "event_date": "2024-09-18",
+      "nav_date": "2024-09-18",
+      "type": "large_redemption",
+      "label": "大额赎回导致净值异动",
+      "source": "https://fundf10.eastmoney.com/jjjz_016295.html",
+      "daily_return_pct": 87.13
+    },
+    {
+      "code": "003809",
+      "event_date": "2026-01-27",
+      "nav_date": "2026-01-28",
+      "type": "large_redemption",
+      "label": "大额赎回及净值精度调整",
+      "source": "https://www.cmfchina.com/web/fundnoticedetail/222376/index.html"
+    },
+    {
+      "code": "014259",
+      "event_date": "2026-10-12",
+      "nav_date": "2026-10-13",
+      "type": "large_redemption",
+      "label": "大额赎回及净值精度调整",
+      "source": "https://www.howbuy.com/fund/info/dtl/0142595581767.htm",
+      "daily_return_pct": 9.81
+    },
+    {
+      "code": "010768",
+      "event_date": "2024-09-13",
+      "nav_date": "2024-09-18",
+      "type": "large_redemption",
+      "label": "巨额赎回导致C类净值异动",
+      "source": "https://notice.10jqka.com.cn/api/pdf/3249a9ed72cb4216.pdf#page=1",
+      "daily_return_pct": 32.46
+    }
+  ]
+}

@@ -250,6 +250,13 @@
         .group-heading p { max-width: 560px; color: var(--muted); font-size: 0.9rem; }
 
         .fund-list { display: grid; gap: 16px; }
+        .history-review { margin-top: 22px; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+        .history-review summary { cursor: pointer; font-weight: 800; color: var(--ink); }
+        .history-review p, .history-review li { color: var(--muted); font-size: .83rem; margin: 8px 0; overflow-wrap: anywhere; }
+        .history-review-card { margin-top: 14px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; }
+        .history-review-card ul { padding-left: 22px; }
+        .history-review-card a { color: var(--green); }
+        .history-review-card small { color: var(--muted); font-size: .8rem; }
         .fund-card {
             padding: 22px;
             border: 1px solid var(--line);
@@ -466,7 +473,7 @@
             <section class="history" id="history">
                 <span class="eyebrow">Thirty-day context</span>
                 <h2>观察清单平均得分</h2>
-                <p class="history-copy">记录每天各档入选基金的平均同类得分。得分回落说明候选的历史风险调整表现减弱，不代表市场涨跌预测。</p>
+                <p class="history-copy">记录每天各档入选基金的平均同类得分。分数受候选范围与筛选方法影响，不代表市场涨跌预测。稳健榜自2026-12-25起加入三年历史异动筛查；此前得分不可直接横向比较。</p>
                 <div class="chart-card">
                     <div class="chart-legend">
                         <span class="legend-item"><i class="legend-dot" style="background:#1e6f54"></i>稳健观察</span>
@@ -484,7 +491,8 @@
                 <div class="method-grid">
                     <article class="method-card"><span class="number">01</span><h3>先做可比性筛选</h3><p>限定中国大陆公募开放式基金，要求至少 3 年历史；排除定开、持有期、封闭与养老产品，并合并常见 A/C 份额。</p></article>
                     <article class="method-card"><span class="number">02</span><h3>收益与风险同时计分</h3><p>{{SCORE_NOTE}}短期涨幅超过档位阈值会扣分并触发“避免追高”。</p></article>
-                    <article class="method-card"><span class="number">03</span><h3>关键净值交叉校验</h3><p>{{SOURCE_NOTE}}同日差异超过 1% 的候选不会进入今日清单。</p></article>
+                    <article class="method-card"><span class="number">03</span><h3>关键净值交叉校验</h3><p>{{SOURCE_NOTE}}同日差异超过 1% 的候选不会进入今日清单。该核验不验证历史收益形态。</p></article>
+                    <article class="method-card"><span class="number">04</span><h3>稳健历史质量筛查</h3><p>{{HISTORY_QUALITY_NOTE}}</p></article>
                 </div>
                 <div class="disclaimer">
                     <h3>重要风险提示</h3>

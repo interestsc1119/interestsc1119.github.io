@@ -22,6 +22,11 @@ from zoneinfo import ZoneInfo
 
 import requests
 from requests.adapters import HTTPAdapter
+
+try:
+    from .fund_history_quality import load_policy, confirmed_quality, audit_history, quarantine
+except ImportError:
+    from fund_history_quality import load_policy, confirmed_quality, audit_history, quarantine
 from urllib3.util.retry import Retry
 
 
@@ -289,7 +294,7 @@ def deduplicate_and_preselect(funds: list[dict], bucket_id: str, limit: int) -> 
     return eligible[:limit]
 
 
-def fetch_nav_metrics(session: requests.Session, fund: dict) -> dict | None:
+def fetch_nav_metrics(session: requests.Session, fund: dict, history_policy: dict | None = None) -> dict | None:
     # The paginated JSON endpoint caps responses at 20 records. The public fund
     # detail payload exposes the same complete NAV trend in one request.
     today = datetime.now(TIMEZONE).date()
@@ -308,6 +313,24 @@ def fetch_nav_metrics(session: requests.Session, fund: dict) -> dict | None:
         return None
 
     all_records = json.loads(match.group(1))
+    quality = None
+    if history_policy is not None:
+        ranked_as_of = parse_date(fund.get("nav_date"))
+        if ranked_as_of is None:
+            return None
+        try:
+            history_as_of = max(datetime.fromtimestamp(int(row["x"]) / 1000, TIMEZONE).date()
+                                for row in all_records)
+        except (ValueError, KeyError, TypeError, OverflowError, OSError):
+            return {"history_quality": {"status": "incomplete", "label": "三年净值历史待核验",
+                    "events": [], "reason": "日期字段缺失或无效。"}}
+        # Audit the same window as the published ranking returns. Do not mix dates.
+        if history_as_of != ranked_as_of:
+            return {"history_quality": {"status": "incomplete", "label": "历史与排行日期不一致",
+                    "events": [], "reason": "待净值日期与排行日期同步。"}}
+        quality = audit_history(fund["code"], all_records, ranked_as_of, history_policy)
+        if quality["status"] != "screened":
+            return {"history_quality": quality}
     cutoff = int(
         datetime.combine(today - timedelta(days=400), datetime.min.time(), tzinfo=TIMEZONE).timestamp()
         * 1000
@@ -346,6 +369,9 @@ def fetch_nav_metrics(session: requests.Session, fund: dict) -> dict | None:
             return None
 
     return {
+        **({"history_quality": quality} if quality else {}),
+        "risk_history_start": datetime.fromtimestamp(int(records[0]["x"]) / 1000, TIMEZONE).date().isoformat(),
+        "risk_history_end": latest_date,
         "nav_date": latest_date,
         "unit_nav": latest_nav if latest_nav is not None else fund.get("unit_nav"),
         "daily_return": to_float(latest.get("equityReturn")),
@@ -457,7 +483,7 @@ def attach_cross_validation(fund: dict, quote: dict | None) -> None:
     status = "verified" if difference is not None and difference <= 1 else "mismatch"
     fund["verification"] = {
         "status": status,
-        "label": "双源净值已核验" if status == "verified" else "净值差异待核查",
+        "label": "最新净值双源核验" if status == "verified" else "净值差异待核查",
         "source": "新浪财经",
         "source_date": quote.get("nav_date"),
         "difference_pct": round(difference, 4) if difference is not None else None,
@@ -502,7 +528,7 @@ def attach_observation(fund: dict, bucket_id: str) -> None:
     fund["risk_label"] = risk_label(fund.get("annualized_volatility"), fund.get("max_drawdown_1y"))
 
 
-def collect_candidates(session: requests.Session, bucket_id: str) -> tuple[list[dict], int]:
+def collect_candidates(session: requests.Session, bucket_id: str) -> tuple[list[dict], int, list[dict]]:
     config = BUCKETS[bucket_id]
     ranked_funds: list[dict] = []
     for category_code, category_label in config["categories"]:
@@ -512,20 +538,49 @@ def collect_candidates(session: requests.Session, bucket_id: str) -> tuple[list[
             time.sleep(0.15)
 
     unique_count = len({fund["code"] for fund in ranked_funds})
-    candidates = deduplicate_and_preselect(ranked_funds, bucket_id, config["preselect"])
-
-    enriched: list[dict] = []
-    for fund in candidates:
+    reviews = []
+    history_policy = load_policy() if bucket_id == "stable" else None
+    if history_policy is not None:
+        # Confirmed events are removed before name deduplication and pre-score percentiles.
+        eligible = []
+        for fund in {f["code"]: f for f in ranked_funds}.values():
+            if not is_eligible(fund, bucket_id):
+                continue
+            as_of = parse_date(fund.get("nav_date"))
+            quality = confirmed_quality(fund["code"], as_of, history_policy) if as_of else None
+            if quality:
+                reviews.append(quarantine(fund, quality))
+            else:
+                eligible.append(fund)
+        ranked_funds = eligible
+    candidates = deduplicate_and_preselect(ranked_funds, bucket_id, len(ranked_funds))
+    enriched = []
+    # Refill the audited stable pool from lower-ranked candidates, within a bounded request budget.
+    attempt_cap = config["preselect"] * 3 if history_policy else config["preselect"]
+    for fund in candidates[:attempt_cap]:
+        if len(enriched) >= config["preselect"]:
+            break
         try:
-            metrics = fetch_nav_metrics(session, fund)
+            metrics = fetch_nav_metrics(session, fund, history_policy)
             if metrics:
                 fund.update(metrics)
-                enriched.append(fund)
+                if history_policy and fund.get("history_quality", {}).get("status") != "screened":
+                    reviews.append(quarantine(fund, fund.get("history_quality") or {
+                        "status": "incomplete", "label": "三年净值历史待核验", "events": [],
+                        "reason": "未产生完整历史筛查结论。"}))
+                else:
+                    enriched.append(fund)
+            elif history_policy:
+                reviews.append(quarantine(fund, {"status": "incomplete", "label": "三年净值历史待核验",
+                    "events": [], "reason": "未获得完整历史或内部净值检查未通过。"}))
         except (requests.RequestException, urllib.error.URLError, TimeoutError, json.JSONDecodeError) as error:
             print(f"  {fund['code']} history failed: {error}")
+            if history_policy:
+                reviews.append(quarantine(fund, {"status": "incomplete", "label": "三年净值历史待核验",
+                    "events": [], "reason": "历史数据获取失败。"}))
         time.sleep(0.12)
 
-    return score_bucket(enriched, bucket_id), unique_count
+    return score_bucket(enriched, bucket_id), unique_count, reviews
 
 
 def load_history() -> list[dict]:
@@ -542,6 +597,7 @@ def save_output(groups: list[dict], analyzed_count: int) -> None:
     selected = [fund for group in groups for fund in group["funds"]]
     verified_count = sum(fund.get("verification", {}).get("status") == "verified" for fund in selected)
     pending_count = sum(fund.get("verification", {}).get("status") == "pending" for fund in selected)
+    review_count = sum(len(group.get("history_review", [])) for group in groups)
     chase_count = sum(fund.get("signal") == "避免追高" for fund in selected)
     data_dates = [fund.get("nav_date") for fund in selected if fund.get("nav_date")]
     data_as_of = max(data_dates) if data_dates else now.date().isoformat()
@@ -549,9 +605,11 @@ def save_output(groups: list[dict], analyzed_count: int) -> None:
     daily_notes = [
         f"本次从 {analyzed_count} 只基金的排行候选中完成历史数据筛选，最终列出 {len(selected)} 只观察标的。",
         f"{verified_count} 只基金的最新净值已通过东方财富与新浪双源同日校验；{pending_count} 只因第二数据源日期稍晚同步而标记待确认。",
+        f"有 {review_count} 只稳健候选因历史异动或历史不足单独列入复核区，不参与同类评分。",
         f"有 {chase_count} 只基金触发短期涨幅偏快提示；高排名不等于适合立即申购，避免频繁申赎和追涨杀跌。",
     ]
 
+    threshold = float(load_policy()["stable_daily_review_threshold_pct"])
     output = {
         "date": now.date().isoformat(),
         "data_as_of": data_as_of,
@@ -562,12 +620,16 @@ def save_output(groups: list[dict], analyzed_count: int) -> None:
             "shortlisted_count": len(selected),
             "verified_count": verified_count,
             "pending_count": pending_count,
+            "history_review_count": review_count,
         },
         "daily_notes": daily_notes,
         "groups": groups,
         "methodology": {
             "minimum_history_years": 3,
             "history_window_days": 400,
+            "stable_history_screen_years": 3,
+            "history_quality_note": f"稳健候选检查三年实际日收益，已证实大额赎回、待核查异常或历史不足单列，不参与同类评分。异常复核线为单日绝对涨跌≥{threshold:g}%，不是赎回认定依据。风险指标仍使用最多400个自然日，属于历史样本而非严格近一年。",
+            "stable_scoring_version": 2,
             "ranking_window_days": 366,
             "score_note": "收益、三年年化表现、最大回撤、波动率与上涨日占比的同类相对分位；满分100分。",
             "share_class_note": "同一基金不同份额默认优先保留A类或成立更久的份额，实际应按持有期与费率选择。",
@@ -596,6 +658,7 @@ def save_output(groups: list[dict], analyzed_count: int) -> None:
         "shortlisted_count": len(selected),
         "verified_count": verified_count,
         "scores": score_summary,
+        "stable_scoring_version": 2,
         "average_return_1y": average_1y,
     }
     history = [item for item in history if item.get("date") != record["date"]]
@@ -610,18 +673,20 @@ def save_output(groups: list[dict], analyzed_count: int) -> None:
 def main() -> None:
     session = build_session()
     bucket_results: dict[str, list[dict]] = {}
+    bucket_reviews: dict[str, list[dict]] = {}
     analyzed_count = 0
 
     print("Fetching public-fund rankings and historical NAV data...")
     for bucket_id, config in BUCKETS.items():
         print(f"- {config['label']}")
         try:
-            scored, unique_count = collect_candidates(session, bucket_id)
+            scored, unique_count, reviews = collect_candidates(session, bucket_id)
         except (requests.RequestException, ValueError) as error:
             print(f"  bucket failed: {error}")
-            scored, unique_count = [], 0
+            scored, unique_count, reviews = [], 0, []
         analyzed_count += unique_count
-        bucket_results[bucket_id] = scored[:7]
+        bucket_results[bucket_id] = scored if bucket_id == "stable" else scored[:7]
+        bucket_reviews[bucket_id] = reviews
         print(f"  analyzed universe: {unique_count}; scored: {len(scored)}")
 
     validation_pool = [fund for funds in bucket_results.values() for fund in funds]
@@ -650,6 +715,7 @@ def main() -> None:
                 "label": config["label"],
                 "description": config["description"],
                 "funds": selected,
+                "history_review": bucket_reviews[bucket_id],
             }
         )
 

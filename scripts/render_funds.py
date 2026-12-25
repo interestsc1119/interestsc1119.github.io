@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from html import escape
 from pathlib import Path
+from urllib.parse import urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -69,7 +70,11 @@ def render_fund_card(fund: dict, rank: int) -> str:
     verification_status = str(verification.get("status") or "unavailable")
     if verification_status not in {"verified", "pending", "unavailable"}:
         verification_status = "unavailable"
-    verification_label = escape(str(verification.get("label") or "数据待核验"))
+    verification_label = escape("最新净值双源核验" if verification_status == "verified" else str(verification.get("label") or "数据待核验"))
+    quality = fund.get("history_quality") or {}
+    quality_tag = ('<span class="tag">' + escape(str(quality.get("label") or "")) + "</span>") if quality else ""
+    window = (f"风险样本：{fund.get('risk_history_start')} 至 {fund.get('risk_history_end')}"
+              if fund.get("risk_history_start") and fund.get("risk_history_end") else "风险样本：最多400个自然日")
     score = number(fund.get("score"), 1)
 
     metrics = "".join(
@@ -77,7 +82,7 @@ def render_fund_card(fund: dict, rank: int) -> str:
             metric("近1年", percent(fund.get("return_1y"), 1, True), direction_tone(fund.get("return_1y"))),
             metric("三年年化", percent(fund.get("return_3y_annualized"), 1, True), direction_tone(fund.get("return_3y_annualized"))),
             metric("年化波动", percent(fund.get("annualized_volatility"), 1)),
-            metric("近1年最大回撤", percent(fund.get("max_drawdown_1y"), 1), direction_tone(fund.get("max_drawdown_1y"))),
+            metric("样本最大回撤", percent(fund.get("max_drawdown_1y"), 1), direction_tone(fund.get("max_drawdown_1y"))),
             metric("上涨日占比", percent(fund.get("positive_day_ratio"), 1)),
             metric("最新日涨跌", percent(fund.get("daily_return"), 2, True), direction_tone(fund.get("daily_return"))),
         ]
@@ -99,16 +104,53 @@ def render_fund_card(fund: dict, rank: int) -> str:
             <span class="tag signal">{signal}</span>
             <span class="tag">{risk}</span>
             <span class="tag verification {verification_status}">{verification_label}</span>
+            {quality_tag}
         </div>
         <div class="metrics">{metrics}</div>
         <p class="observation"><strong>观察说明</strong>{observation}</p>
         <div class="fund-footer">
             <span>净值 {number(fund.get('unit_nav'), 4)} · {escape(str(fund.get('nav_date') or '--'))}</span>
             <span>{status} · 参考费率 {fee}</span>
+            <span>{escape(window)}</span>
             <a href="{url}" target="_blank" rel="noreferrer">查看基金资料 →</a>
         </div>
     </article>
     """
+
+
+def render_history_review(funds: list[dict]) -> str:
+    if not funds:
+        return ""
+    rows = []
+    for fund in funds:
+        name = escape(str(fund.get("name") or "未知基金"))
+        code = escape(str(fund.get("code") or ""))
+        quality = fund.get("history_quality") or {}
+        label = escape(str(quality.get("label") or "历史待核查"))
+        reason = escape(str(quality.get("reason") or ""))
+        details = []
+        for event in quality.get("events") or []:
+            text = f"事件日期 {event['event_date']} · " if event.get("event_date") else ""
+            text += f"净值日期 {event.get('nav_date', '--')}"
+            if event.get("daily_return_pct") is not None:
+                text += f" · 日涨跌 {percent(event['daily_return_pct'], 2, True)}"
+            if event.get("corporate_action_hint"):
+                text += " · 数据源含分红/折算提示（需核实）"
+            source = str(event.get("source") or "")
+            link = (f' <a href="{escape(source, quote=True)}" target="_blank" rel="noreferrer">查看来源</a>'
+                    if urlsplit(source).scheme in {"https", "http"} and urlsplit(source).netloc else "")
+            details.append(f"<li>{escape(text)}{link}</li>")
+        event_list = "<ul>" + "".join(details) + "</ul>" if details else ""
+        rows.append(f"""
+        <article class="history-review-card">
+            <h3>{name} <small>{code}</small></h3>
+            <div class="tag-row"><span class="tag verification pending">{label}</span><span class="tag">暂不参与同类排名</span></div>
+            <p>{reason}</p>
+            {event_list}
+            <p>原始近1年：{percent(fund.get("return_1y"), 1, True)} · 原始三年年化：{percent(fund.get("return_3y_annualized"), 1, True)} · 净值日期：{escape(str(fund.get("nav_date") or "--"))}</p>
+        </article>""")
+    confirmed = sum(f.get("history_quality", {}).get("status") == "confirmed_event" for f in funds)
+    return f'<details class="history-review"><summary>历史数据复核区（{len(funds)}只，其中{confirmed}只已确认大额赎回，不参与排名）</summary><p>保留原始收益；异常触发不等于已确认大额赎回。历史未独立验证。</p>{"".join(rows)}</details>'
 
 
 def render_groups(groups: list[dict]) -> tuple[str, str]:
@@ -137,6 +179,7 @@ def render_groups(groups: list[dict]) -> tuple[str, str]:
                     <p>{description}</p>
                 </div>
                 <div class="fund-list">{cards}</div>
+                {render_history_review(group.get("history_review") or [])}
             </section>
             """
         )
@@ -172,6 +215,7 @@ def render_dashboard() -> None:
         "{{SCORE_NOTE}}": escape(str(methodology.get("score_note") or "")),
         "{{SHARE_CLASS_NOTE}}": escape(str(methodology.get("share_class_note") or "")),
         "{{SOURCE_NOTE}}": escape(str(methodology.get("source_note") or "")),
+        "{{HISTORY_QUALITY_NOTE}}": escape(str(methodology.get("history_quality_note") or "稳健基金历史异常筛查结果以最新版数据为准。")),
         "{{DISCLAIMER}}": escape(str(data.get("disclaimer") or "基金有风险，投资需谨慎。")),
         "{{HISTORY_DATA}}": inline_json(recent_history),
     }

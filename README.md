@@ -98,3 +98,22 @@ Run the rule and budget checks with `python -m unittest discover -s tests -v` an
 ## Methodology and limitations
 
 This dashboard is an educational screening and research tool, not an investment adviser. Historical return, volatility, drawdown, public holdings, and portfolio changes do not predict future performance. Before making a decision, read official product documents and company filings, verify fees and risks, and match any investment to your own risk tolerance and time horizon.
+
+## Stable-fund historical-quality screening
+
+The stable bucket now audits three calendar years of available daily total-return
+history before peer scoring. The raw ranking returns and latest NAV cross-check
+are unchanged. Date-matched, sufficiently complete records are required; the
+initial review threshold is an absolute daily return of 3%, configured in
+`config/fund_history_events.json`. A spike is a review flag, not a determination
+of a large redemption. The dated, source-backed registry applies only to the
+exact share class and its active three-year lookback. A verified non-distorting
+distribution or split can be recorded by exact date; unknown events are held
+for review. Confirmed events, unreviewed spikes, and incomplete histories are
+removed from the comparable pool; their original figures remain available in
+the separate review section. The collector refills the audited stable candidate
+pool from subsequent candidates up to a bounded request budget; fewer than five
+qualify rather than lowering the criteria. The risk metrics still use up to
+400 calendar days of history and are labeled with their actual sample dates.
+The double-source check verifies only the latest unit NAV, not the history or
+the ranking. This screening does not affect the 930955 index module.
