@@ -117,3 +117,14 @@ qualify rather than lowering the criteria. The risk metrics still use up to
 400 calendar days of history and are labeled with their actual sample dates.
 The double-source check verifies only the latest unit NAV, not the history or
 the ranking. This screening does not affect the 930955 index module.
+
+### Daily-update failure isolation
+
+A bucket whose ranking request fails visibly preserves only the last usable
+watchlist, labels its NAV confirmation and observation as pending, and does
+not mark stale scores as newly computed. A stable cache cannot reintroduce
+unaudited or documented-redemption share classes. If every ranking bucket
+fails, the existing fund report remains untouched and the collector exits
+with an error. Other independent collectors and safe rendering can run after
+an individual collector fails, provided regression checks pass; GitHub keeps
+the failed step visible. The cron schedule and investment checks are unchanged.

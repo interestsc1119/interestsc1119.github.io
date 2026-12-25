@@ -1197,7 +1197,7 @@
             <section class="history" id="history">
                 <span class="eyebrow">Thirty-day context</span>
                 <h2>观察清单平均得分</h2>
-                <p class="history-copy">记录每天各档入选基金的平均同类得分。分数受候选范围与筛选方法影响，不代表市场涨跌预测。稳健榜自2026-12-25起加入三年历史异动筛查；此前得分不可直接横向比较。</p>
+                <p class="history-copy">记录每天各档入选基金的平均同类得分。分数受候选范围与筛选方法影响；采集失败时缓存得分不代表重新评分；不代表市场涨跌预测。稳健榜自2026-12-25起加入三年历史异动筛查；此前得分不可直接横向比较。</p>
                 <div class="chart-card">
                     <div class="chart-legend">
                         <span class="legend-item"><i class="legend-dot" style="background:#1e6f54"></i>稳健观察</span>
@@ -1264,12 +1264,23 @@
             });
 
             Object.entries(colors).forEach(([key, color]) => {
-                const points = historyData.map((item, index) => `${x(index)},${y((item.scores || {})[key] || 0)}`).join(" ");
-                svg += `<polyline class="series" stroke="${color}" points="${points}"></polyline>`;
+                let segment = [];
+                const flush = () => {
+                    if (segment.length > 1) {
+                        svg += `<polyline class="series" stroke="${color}" points="${segment.join(" ")}"></polyline>`;
+                    }
+                    segment = [];
+                };
                 historyData.forEach((item, index) => {
-                    const value = (item.scores || {})[key] || 0;
+                    const value = (item.scores || {})[key];
+                    if (!Number.isFinite(value)) {
+                        flush();
+                        return;
+                    }
+                    segment.push(`${x(index)},${y(value)}`);
                     svg += `<circle cx="${x(index)}" cy="${y(value)}" r="3.5" fill="${color}"><title>${item.date} · ${value}</title></circle>`;
                 });
+                flush();
             });
 
             const labelIndexes = [...new Set([0, Math.floor((historyData.length - 1) / 2), historyData.length - 1])];

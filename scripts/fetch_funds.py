@@ -7,6 +7,7 @@ buy/sell instructions and ranks funds only against peers in the same risk bucket
 from __future__ import annotations
 
 import bisect
+import copy
 import json
 import math
 import re
@@ -596,19 +597,23 @@ def save_output(groups: list[dict], analyzed_count: int) -> None:
     now = datetime.now(TIMEZONE)
     selected = [fund for group in groups for fund in group["funds"]]
     verified_count = sum(fund.get("verification", {}).get("status") == "verified" for fund in selected)
-    pending_count = sum(fund.get("verification", {}).get("status") == "pending" for fund in selected)
+    pending_count = sum(fund.get("verification", {}).get("status") in {"pending", "unavailable"} for fund in selected)
     review_count = sum(len(group.get("history_review", [])) for group in groups)
+    cached_groups = [group["label"] for group in groups if group.get("collection_status") == "cached"]
+    failed_groups = [group["label"] for group in groups if group.get("collection_status") == "unavailable"]
     chase_count = sum(fund.get("signal") == "避免追高" for fund in selected)
     data_dates = [fund.get("nav_date") for fund in selected if fund.get("nav_date")]
     data_as_of = max(data_dates) if data_dates else now.date().isoformat()
 
     daily_notes = [
-        f"本次从 {analyzed_count} 只基金的排行候选中完成历史数据筛选，最终列出 {len(selected)} 只观察标的。",
-        f"{verified_count} 只基金的最新净值已通过东方财富与新浪双源同日校验；{pending_count} 只因第二数据源日期稍晚同步而标记待确认。",
+        f"本次读取 {analyzed_count} 只基金排行候选，本页列出 {len(selected)} 只观察标的（含明确标注的缓存榜单，如有）。",
+        f"{verified_count} 只基金的最新净值已通过东方财富与新浪双源同日校验；{pending_count} 只净值待确认（包括因采集失败沿用的上次数据）。",
         f"有 {review_count} 只稳健候选因历史异动或历史不足单独列入复核区，不参与同类评分。",
         f"有 {chase_count} 只基金触发短期涨幅偏快提示；高排名不等于适合立即申购，避免频繁申赎和追涨杀跌。",
     ]
 
+    if cached_groups or failed_groups:
+        daily_notes.insert(0, "本次有档位更新失败：" + "、".join(cached_groups + failed_groups) + "；缓存明确标注为上次榜单，本次未重新核验或评分。其他档位正常更新。")
     threshold = float(load_policy()["stable_daily_review_threshold_pct"])
     output = {
         "date": now.date().isoformat(),
@@ -621,6 +626,8 @@ def save_output(groups: list[dict], analyzed_count: int) -> None:
             "verified_count": verified_count,
             "pending_count": pending_count,
             "history_review_count": review_count,
+            "cached_groups": cached_groups,
+            "failed_groups": failed_groups,
         },
         "daily_notes": daily_notes,
         "groups": groups,
@@ -647,8 +654,8 @@ def save_output(groups: list[dict], analyzed_count: int) -> None:
     history = load_history()
     score_summary = {
         group["id"]: round(statistics.mean(fund["score"] for fund in group["funds"]), 1)
-        if group["funds"]
-        else 0
+        if group["funds"] and group.get("collection_status", "current") == "current"
+        else None
         for group in groups
     }
     average_1y = round(statistics.mean(fund["return_1y"] for fund in selected), 2) if selected else 0
@@ -659,6 +666,8 @@ def save_output(groups: list[dict], analyzed_count: int) -> None:
         "verified_count": verified_count,
         "scores": score_summary,
         "stable_scoring_version": 2,
+        "cached_groups": cached_groups,
+        "failed_groups": failed_groups,
         "average_return_1y": average_1y,
     }
     history = [item for item in history if item.get("date") != record["date"]]
@@ -670,10 +679,50 @@ def save_output(groups: list[dict], analyzed_count: int) -> None:
     )
 
 
+def load_previous_groups() -> dict[str, dict]:
+    try:
+        data = json.loads((DATA_DIR / "funds.json").read_text(encoding="utf-8"))
+        return {group["id"]: group for group in data.get("groups", [])
+                if isinstance(group, dict) and group.get("id") in BUCKETS}
+    except (OSError, ValueError, TypeError):
+        return {}
+
+
+def cached_group(bucket_id: str, previous: dict | None) -> dict:
+    """Show last usable group honestly; never present yesterday's check as today's."""
+    config = BUCKETS[bucket_id]
+    prior = copy.deepcopy(previous or {})
+    funds = prior.get("funds") or []
+    reviews = prior.get("history_review") or []
+    if bucket_id == "stable":
+        policy = load_policy()
+        clean = []
+        for fund in funds:
+            as_of = parse_date(fund.get("nav_date"))
+            quality = confirmed_quality(fund["code"], as_of, policy) if as_of else None
+            if quality:
+                reviews.append(quarantine(fund, quality))
+            elif fund.get("history_quality", {}).get("status") == "screened":
+                clean.append(fund)
+        funds = clean
+    for fund in funds:
+        previous_check = dict(fund.get("verification") or {})
+        previous_check.update({"status": "pending", "label": "上次净值核验，本次待更新"})
+        fund["verification"] = previous_check
+        fund["signal"] = "上次榜单 · 暂缓观察"
+        fund["observation"] = "本次数据获取失败，以下为上次榜单及历史得分，并非新一期筛选结果。"
+    return {"id": bucket_id, "label": config["label"], "description": config["description"] +
+            (" 本次采集失败；仅展示上次榜单，日期见每只基金。" if funds else " 本次采集失败；暂时没有可展示的已核验榜单。"),
+            "collection_status": "cached" if funds else "unavailable",
+            "funds": funds, "history_review": reviews}
+
+
 def main() -> None:
     session = build_session()
     bucket_results: dict[str, list[dict]] = {}
     bucket_reviews: dict[str, list[dict]] = {}
+    failed_buckets = set()
+    previous = load_previous_groups()
     analyzed_count = 0
 
     print("Fetching public-fund rankings and historical NAV data...")
@@ -681,23 +730,32 @@ def main() -> None:
         print(f"- {config['label']}")
         try:
             scored, unique_count, reviews = collect_candidates(session, bucket_id)
-        except (requests.RequestException, ValueError) as error:
+            if unique_count == 0:
+                raise ValueError("Empty ranking source")
+        except (requests.RequestException, ValueError, OSError) as error:
             print(f"  bucket failed: {error}")
+            failed_buckets.add(bucket_id)
             scored, unique_count, reviews = [], 0, []
         analyzed_count += unique_count
         bucket_results[bucket_id] = scored if bucket_id == "stable" else scored[:7]
         bucket_reviews[bucket_id] = reviews
         print(f"  analyzed universe: {unique_count}; scored: {len(scored)}")
 
+    if len(failed_buckets) == len(BUCKETS):
+        raise RuntimeError("All ranking sources failed; retaining the last published fund report")
+
     validation_pool = [fund for funds in bucket_results.values() for fund in funds]
     try:
         quotes = fetch_sina_quotes(session, [fund["code"] for fund in validation_pool])
-    except requests.RequestException as error:
-        print(f"Sina cross-check unavailable: {error}")
+    except requests.RequestException:
+        print("Sina cross-check unavailable; retaining explicit pending/unavailable labels")
         quotes = {}
 
     groups: list[dict] = []
     for bucket_id, config in BUCKETS.items():
+        if bucket_id in failed_buckets:
+            groups.append(cached_group(bucket_id, previous.get(bucket_id)))
+            continue
         selected: list[dict] = []
         for fund in bucket_results[bucket_id]:
             attach_cross_validation(fund, quotes.get(fund["code"]))
@@ -714,6 +772,7 @@ def main() -> None:
                 "id": bucket_id,
                 "label": config["label"],
                 "description": config["description"],
+                "collection_status": "current",
                 "funds": selected,
                 "history_review": bucket_reviews[bucket_id],
             }
@@ -722,7 +781,7 @@ def main() -> None:
     save_output(groups, analyzed_count)
     print("Fund data saved.")
     for group in groups:
-        print(f"- {group['label']}: {len(group['funds'])} funds")
+        print(f"- {group['label']}: {len(group['funds'])} funds ({group['collection_status']})")
 
 
 if __name__ == "__main__":

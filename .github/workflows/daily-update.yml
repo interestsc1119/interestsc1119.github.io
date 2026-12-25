@@ -41,15 +41,18 @@ jobs:
 
       - name: Verify dividend-index calculations
         id: verify_dividend
+        if: ${{ !cancelled() }}
         run: |
           python -m unittest discover -s tests -v
           node tests/test_dividend_allocation.cjs
 
       - name: Fetch and score public funds
         id: fetch
+        if: ${{ !cancelled() && steps.verify_dividend.outcome == 'success' }}
         run: python scripts/fetch_funds.py
 
       - name: Fetch index and Berkshire 13F data
+        if: ${{ !cancelled() && steps.verify_dividend.outcome == 'success' }}
         run: python scripts/fetch_markets.py
 
       - name: Render static pages
