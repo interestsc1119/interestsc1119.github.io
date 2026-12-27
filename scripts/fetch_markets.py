@@ -16,7 +16,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime
+from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
 from html.parser import HTMLParser
 from pathlib import Path
@@ -140,8 +140,8 @@ def decimal_difference_pct(first: object, second: object) -> float | None:
         return None
 
 
-def fetch_sina_history(symbol: str) -> list[dict]:
-    params = urllib.parse.urlencode({"symbol": symbol, "scale": "240", "ma": "no", "datalen": "280"})
+def fetch_sina_history(symbol: str, datalen: int = 280) -> list[dict]:
+    params = urllib.parse.urlencode({"symbol": symbol, "scale": "240", "ma": "no", "datalen": str(datalen)})
     url = f"https://quotes.sina.cn/cn/api/openapi.php/CN_MarketDataService.getKLineData?{params}"
     payload = fetch_json(url, {"User-Agent": "Mozilla/5.0", "Referer": "https://finance.sina.com.cn/"})
     rows = ((payload.get("result") or {}).get("data") or [])
@@ -152,9 +152,9 @@ def fetch_sina_history(symbol: str) -> list[dict]:
     ]
 
 
-def fetch_yahoo_history(symbol: str) -> list[dict]:
+def fetch_yahoo_history(symbol: str, history_range: str = "1y") -> list[dict]:
     encoded = urllib.parse.quote(symbol, safe="")
-    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{encoded}?range=1y&interval=1d&events=history"
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{encoded}?range={history_range}&interval=1d&events=history"
     payload = fetch_json(url, {"User-Agent": "Mozilla/5.0"})
     result = ((payload.get("chart") or {}).get("result") or [None])[0] or {}
     timestamps = result.get("timestamp") or []
@@ -193,7 +193,64 @@ def trailing_return(rows: list[dict], periods: int) -> float | None:
     return (rows[-1]["close"] / rows[-periods - 1]["close"] - 1) * 100
 
 
-def build_index_metrics(config: dict, rows: list[dict], quote: dict | None) -> dict:
+def prior_year_close(rows: list[dict], latest_date: str) -> dict | None:
+    """Find the last usable close near the end of the preceding calendar year.
+
+    If the provider's history does not cover the year boundary, do not
+    silently substitute the first close of the current year. The late-
+    December bound also rejects a history that ends months before year-end.
+    """
+    year = date.fromisoformat(latest_date).year - 1
+    candidates = {}
+    for row in rows:
+        try:
+            day = date.fromisoformat(row["date"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if day.year == year and day.month == 12 and day.day >= 24:
+            candidates.setdefault(day.isoformat(), []).append(row.get("close"))
+    if not candidates:
+        return None
+    last_day = max(candidates)
+    try:
+        closes = {float(value) for value in candidates[last_day]}
+    except (TypeError, ValueError):
+        return None
+    if len(closes) != 1:
+        return None
+    close = closes.pop()
+    if not math.isfinite(close) or close <= 0:
+        return None
+    return {"date": last_day, "close": close}
+
+
+def ytd_metrics(latest: dict, rows: list[dict]) -> dict:
+    base = prior_year_close(rows, latest["date"])
+    return {
+        "return_ytd": round((latest["close"] / base["close"] - 1) * 100, 2) if base else None,
+        "ytd_base_date": base["date"] if base else None,
+        "ytd_base_close": base["close"] if base else None,
+    }
+
+
+def supplemental_ytd_history(config: dict, rows: list[dict]) -> list[dict]:
+    """Get extra history only when the normal window lacks the prior close.
+
+    Keep extra observations out of all rolling return and risk calculations.
+    """
+    if not rows or prior_year_close(rows, max(row["date"] for row in rows)):
+        return []
+    try:
+        if config["provider"] == "sina":
+            return fetch_sina_history(config["symbol"], datalen=320)
+        return fetch_yahoo_history(config["symbol"], history_range="2y")
+    except (OSError, ValueError, TypeError, KeyError) as error:
+        print(f"YTD baseline unavailable: {config['name']} ({error})")
+        return []
+
+
+def build_index_metrics(config: dict, rows: list[dict], quote: dict | None,
+                        extra_ytd_rows: list[dict] | None = None) -> dict:
     rows = sorted(rows, key=lambda item: item["date"])
     if len(rows) < 20:
         raise ValueError(f"Insufficient index history for {config['name']}")
@@ -207,9 +264,7 @@ def build_index_metrics(config: dict, rows: list[dict], quote: dict | None) -> d
         peak = max(peak, curve)
         max_drawdown = min(max_drawdown, curve / peak - 1)
 
-    current_year = latest["date"][:4]
-    year_rows = [row for row in rows if row["date"].startswith(current_year)]
-    ytd = (latest["close"] / year_rows[0]["close"] - 1) * 100 if year_rows else None
+    year_metrics = ytd_metrics(latest, rows + (extra_ytd_rows or []))
     one_month = trailing_return(rows, 21)
     three_month = trailing_return(rows, 63)
     one_year = trailing_return(rows, min(251, len(rows) - 1))
@@ -236,7 +291,7 @@ def build_index_metrics(config: dict, rows: list[dict], quote: dict | None) -> d
         "daily_return": round(daily_returns[-1] * 100, 2),
         "return_1m": round(one_month, 2) if one_month is not None else None,
         "return_3m": round(three_month, 2) if three_month is not None else None,
-        "return_ytd": round(ytd, 2) if ytd is not None else None,
+        **year_metrics,
         "return_1y": round(one_year, 2) if one_year is not None else None,
         "annualized_volatility": round(annualized_volatility, 2) if annualized_volatility is not None else None,
         "max_drawdown_1y": round(max_drawdown * 100, 2),
@@ -612,7 +667,7 @@ def save_market_data(indices: list[dict], berkshire: dict) -> None:
         "indices": indices,
         "berkshire": berkshire,
         "methodology": {
-            "index_note": "日线计算日涨跌、近1月、近3月、年初至今和近1年表现；最新点位由腾讯行情交叉校验。",
+            "index_note": "日线计算日涨跌、近1月、近3月、年初至今（以上年最后交易日收盘价为基准，缺失则不显示）和近1年表现；最新点位由腾讯行情交叉校验。",
             "holdings_note": "每日检查最新13F，但持仓只在季度披露更新；份额变化以相邻两个报告期比较。",
         },
         "disclaimer": "指数历史表现不代表未来收益。伯克希尔13F是滞后的季度公开快照，不是实时交易、完整资产负债表或个性化投资建议。",
@@ -643,12 +698,15 @@ def main() -> None:
     for config in INDEXES:
         try:
             rows = fetch_sina_history(config["symbol"]) if config["provider"] == "sina" else fetch_yahoo_history(config["symbol"])
-            indices.append(build_index_metrics(config, rows, quotes.get(config["quote"])))
+            indices.append(build_index_metrics(config, rows, quotes.get(config["quote"]),
+                                               supplemental_ytd_history(config, rows)))
             print(f"Index updated: {config['name']}")
         except (urllib.error.URLError, ValueError, json.JSONDecodeError) as error:
             stale = previous_indices.get(config["id"])
             if stale:
                 stale = dict(stale)
+                if not stale.get("ytd_base_date"):
+                    stale.update(return_ytd=None, ytd_base_date=None, ytd_base_close=None)
                 stale["verification"] = {"status": "stale", "label": "沿用上次数据", "source": "缓存"}
                 indices.append(stale)
                 print(f"Index fallback: {config['name']} ({error})")

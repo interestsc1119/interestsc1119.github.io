@@ -12,7 +12,7 @@
       "daily_return": -0.73,
       "return_1m": 2.33,
       "return_3m": -9.93,
-      "return_ytd": -11.57,
+      "return_ytd": -10.36,
       "return_1y": -8.53,
       "annualized_volatility": 14.66,
       "max_drawdown_1y": -18.06,
@@ -56,7 +56,9 @@
         "source": "腾讯行情",
         "difference_pct": 0.0001,
         "quote_time": ""
-      }
+      },
+      "ytd_base_date": "2025-12-31",
+      "ytd_base_close": 3968.84
     },
     {
       "id": "csi300",
@@ -67,7 +69,7 @@
       "daily_return": -0.68,
       "return_1m": 0.06,
       "return_3m": -14.03,
-      "return_ytd": -17.27,
+      "return_ytd": -15.7,
       "return_1y": -14.8,
       "annualized_volatility": 17.45,
       "max_drawdown_1y": -22.95,
@@ -111,7 +113,9 @@
         "source": "腾讯行情",
         "difference_pct": 0.0001,
         "quote_time": ""
-      }
+      },
+      "ytd_base_date": "2025-12-31",
+      "ytd_base_close": 4629.94
     },
     {
       "id": "shenzhen",
@@ -122,7 +126,7 @@
       "daily_return": -1.6,
       "return_1m": 2.24,
       "return_3m": -24.91,
-      "return_ytd": -25.44,
+      "return_ytd": -23.77,
       "return_1y": -22.24,
       "annualized_volatility": 27.01,
       "max_drawdown_1y": -38.41,
@@ -166,7 +170,9 @@
         "source": "腾讯行情",
         "difference_pct": 0.0,
         "quote_time": ""
-      }
+      },
+      "ytd_base_date": "2025-12-31",
+      "ytd_base_close": 13525.022
     },
     {
       "id": "chinext",
@@ -177,7 +183,7 @@
       "daily_return": -2.18,
       "return_1m": -0.02,
       "return_3m": -35.6,
-      "return_ytd": -33.55,
+      "return_ytd": -31.65,
       "return_1y": -31.46,
       "annualized_volatility": 37.27,
       "max_drawdown_1y": -50.06,
@@ -221,7 +227,9 @@
         "source": "腾讯行情",
         "difference_pct": 0.0002,
         "quote_time": ""
-      }
+      },
+      "ytd_base_date": "2025-12-31",
+      "ytd_base_close": 3203.172
     },
     {
       "id": "hsi",
@@ -232,7 +240,7 @@
       "daily_return": 0.46,
       "return_1m": 3.33,
       "return_3m": -8.33,
-      "return_ytd": -13.82,
+      "return_ytd": -11.44,
       "return_1y": -12.09,
       "annualized_volatility": 18.65,
       "max_drawdown_1y": -21.79,
@@ -276,7 +284,9 @@
         "source": "腾讯行情",
         "difference_pct": 0.0,
         "quote_time": "2026/12/24 18:30:49"
-      }
+      },
+      "ytd_base_date": "2025-12-31",
+      "ytd_base_close": 25630.5390625
     },
     {
       "id": "sp500",
@@ -287,7 +297,7 @@
       "daily_return": 0.71,
       "return_1m": 3.19,
       "return_3m": -4.04,
-      "return_ytd": 8.35,
+      "return_ytd": 8.55,
       "return_1y": 7.23,
       "annualized_volatility": 15.81,
       "max_drawdown_1y": -11.84,
@@ -331,7 +341,9 @@
         "source": "腾讯行情",
         "difference_pct": 0.0,
         "quote_time": "2026-12-24 13:41:06"
-      }
+      },
+      "ytd_base_date": "2025-12-31",
+      "ytd_base_close": 6845.5
     },
     {
       "id": "nasdaq",
@@ -342,7 +354,7 @@
       "daily_return": 0.63,
       "return_1m": 6.12,
       "return_3m": -6.95,
-      "return_ytd": 8.4,
+      "return_ytd": 8.37,
       "return_1y": 6.76,
       "annualized_volatility": 22.18,
       "max_drawdown_1y": -18.05,
@@ -386,7 +398,9 @@
         "source": "腾讯行情",
         "difference_pct": 0.0,
         "quote_time": "2026-12-24 14:15:59"
-      }
+      },
+      "ytd_base_date": "2025-12-31",
+      "ytd_base_close": 23241.990234375
     },
     {
       "id": "dow",
@@ -397,7 +411,7 @@
       "daily_return": 0.86,
       "return_1m": 1.04,
       "return_3m": -2.49,
-      "return_ytd": 4.46,
+      "return_ytd": 5.15,
       "return_1y": 3.75,
       "annualized_volatility": 14.68,
       "max_drawdown_1y": -12.21,
@@ -441,7 +455,9 @@
         "source": "腾讯行情",
         "difference_pct": 0.0,
         "quote_time": "2026-12-24 13:50:51"
-      }
+      },
+      "ytd_base_date": "2025-12-31",
+      "ytd_base_close": 48063.2890625
     }
   ],
   "berkshire": {
@@ -906,7 +922,7 @@
     ]
   },
   "methodology": {
-    "index_note": "日线计算日涨跌、近1月、近3月、年初至今和近1年表现；最新点位由腾讯行情交叉校验。",
+    "index_note": "日线计算日涨跌、近1月、近3月、年初至今（以上年最后交易日收盘价为基准，缺失则不显示）和近1年表现；最新点位由腾讯行情交叉校验。",
     "holdings_note": "每日检查最新13F，但持仓只在季度披露更新；份额变化以相邻两个报告期比较。"
   },
   "disclaimer": "指数历史表现不代表未来收益。伯克希尔13F是滞后的季度公开快照，不是实时交易、完整资产负债表或个性化投资建议。"
