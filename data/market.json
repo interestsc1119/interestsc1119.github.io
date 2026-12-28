@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-27",
-  "updated_at": "2026-12-27T09:46:49+08:00",
-  "index_data_as_of": "2026-12-25",
+  "date": "2026-12-28",
+  "updated_at": "2026-12-28T10:17:08+08:00",
+  "index_data_as_of": "2026-12-28",
   "indices": [
     {
       "id": "shanghai",
@@ -13,6 +13,8 @@
       "return_1m": 2.33,
       "return_3m": -9.93,
       "return_ytd": -10.36,
+      "ytd_base_date": "2025-12-31",
+      "ytd_base_close": 3968.84,
       "return_1y": -8.53,
       "annualized_volatility": 14.66,
       "max_drawdown_1y": -18.06,
@@ -54,11 +56,9 @@
         "status": "verified",
         "label": "腾讯点位已核验",
         "source": "腾讯行情",
-        "difference_pct": 0.0001,
+        "difference_pct": 0.0587,
         "quote_time": ""
-      },
-      "ytd_base_date": "2025-12-31",
-      "ytd_base_close": 3968.84
+      }
     },
     {
       "id": "csi300",
@@ -70,6 +70,8 @@
       "return_1m": 0.06,
       "return_3m": -14.03,
       "return_ytd": -15.7,
+      "ytd_base_date": "2025-12-31",
+      "ytd_base_close": 4629.94,
       "return_1y": -14.8,
       "annualized_volatility": 17.45,
       "max_drawdown_1y": -22.95,
@@ -111,11 +113,9 @@
         "status": "verified",
         "label": "腾讯点位已核验",
         "source": "腾讯行情",
-        "difference_pct": 0.0001,
+        "difference_pct": 0.2572,
         "quote_time": ""
-      },
-      "ytd_base_date": "2025-12-31",
-      "ytd_base_close": 4629.94
+      }
     },
     {
       "id": "shenzhen",
@@ -127,6 +127,8 @@
       "return_1m": 2.24,
       "return_3m": -24.91,
       "return_ytd": -23.77,
+      "ytd_base_date": "2025-12-31",
+      "ytd_base_close": 13525.022,
       "return_1y": -22.24,
       "annualized_volatility": 27.01,
       "max_drawdown_1y": -38.41,
@@ -168,11 +170,9 @@
         "status": "verified",
         "label": "腾讯点位已核验",
         "source": "腾讯行情",
-        "difference_pct": 0.0,
+        "difference_pct": 0.3469,
         "quote_time": ""
-      },
-      "ytd_base_date": "2025-12-31",
-      "ytd_base_close": 13525.022
+      }
     },
     {
       "id": "chinext",
@@ -184,6 +184,8 @@
       "return_1m": -0.02,
       "return_3m": -35.6,
       "return_ytd": -31.65,
+      "ytd_base_date": "2025-12-31",
+      "ytd_base_close": 3203.172,
       "return_1y": -31.46,
       "annualized_volatility": 37.27,
       "max_drawdown_1y": -50.06,
@@ -225,68 +227,66 @@
         "status": "verified",
         "label": "腾讯点位已核验",
         "source": "腾讯行情",
-        "difference_pct": 0.0002,
+        "difference_pct": 0.0967,
         "quote_time": ""
-      },
-      "ytd_base_date": "2025-12-31",
-      "ytd_base_close": 3203.172
+      }
     },
     {
       "id": "hsi",
       "name": "恒生指数",
       "market": "港股",
-      "date": "2026-12-24",
-      "close": 22697.4102,
-      "daily_return": 0.46,
-      "return_1m": 3.33,
-      "return_3m": -8.33,
-      "return_ytd": -11.44,
-      "return_1y": -12.09,
-      "annualized_volatility": 18.65,
+      "date": "2026-12-28",
+      "close": 22454.2109,
+      "daily_return": -1.07,
+      "return_1m": 1.02,
+      "return_3m": -8.39,
+      "return_ytd": -12.39,
+      "ytd_base_date": "2025-12-31",
+      "ytd_base_close": 25630.5390625,
+      "return_1y": -12.41,
+      "annualized_volatility": 18.67,
       "max_drawdown_1y": -21.79,
       "trend": "区间震荡",
       "sparkline": [
         100.0,
-        100.49,
-        99.45,
-        98.55,
-        96.63,
-        94.81,
-        94.7,
-        94.0,
-        92.93,
-        94.03,
-        96.01,
-        96.89,
-        96.46,
-        95.88,
-        95.34,
-        94.22,
-        94.56,
+        98.97,
+        98.07,
+        96.16,
+        94.35,
+        94.23,
+        93.54,
+        92.47,
+        93.57,
+        95.54,
+        96.42,
+        95.99,
         95.41,
-        94.95,
-        94.87,
-        94.03,
+        94.88,
+        93.76,
+        94.1,
+        94.94,
         94.48,
-        93.61,
-        92.89,
-        92.53,
-        93.1,
-        93.98,
-        94.05,
-        95.58,
-        96.02
+        94.4,
+        93.57,
+        94.02,
+        93.15,
+        92.43,
+        92.08,
+        92.64,
+        93.52,
+        93.59,
+        95.12,
+        95.55,
+        94.53
       ],
       "history_source": "Yahoo Finance",
       "verification": {
         "status": "verified",
         "label": "腾讯点位已核验",
         "source": "腾讯行情",
-        "difference_pct": 0.0,
-        "quote_time": "2026/12/24 18:30:49"
-      },
-      "ytd_base_date": "2025-12-31",
-      "ytd_base_close": 25630.5390625
+        "difference_pct": 0.0037,
+        "quote_time": "2026/12/28 10:02:00"
+      }
     },
     {
       "id": "sp500",
@@ -298,6 +298,8 @@
       "return_1m": 3.19,
       "return_3m": -4.04,
       "return_ytd": 8.55,
+      "ytd_base_date": "2025-12-31",
+      "ytd_base_close": 6845.5,
       "return_1y": 7.23,
       "annualized_volatility": 15.81,
       "max_drawdown_1y": -11.84,
@@ -341,9 +343,7 @@
         "source": "腾讯行情",
         "difference_pct": 0.0,
         "quote_time": "2026-12-24 13:41:06"
-      },
-      "ytd_base_date": "2025-12-31",
-      "ytd_base_close": 6845.5
+      }
     },
     {
       "id": "nasdaq",
@@ -355,6 +355,8 @@
       "return_1m": 6.12,
       "return_3m": -6.95,
       "return_ytd": 8.37,
+      "ytd_base_date": "2025-12-31",
+      "ytd_base_close": 23241.990234375,
       "return_1y": 6.76,
       "annualized_volatility": 22.18,
       "max_drawdown_1y": -18.05,
@@ -398,9 +400,7 @@
         "source": "腾讯行情",
         "difference_pct": 0.0,
         "quote_time": "2026-12-24 14:15:59"
-      },
-      "ytd_base_date": "2025-12-31",
-      "ytd_base_close": 23241.990234375
+      }
     },
     {
       "id": "dow",
@@ -412,6 +412,8 @@
       "return_1m": 1.04,
       "return_3m": -2.49,
       "return_ytd": 5.15,
+      "ytd_base_date": "2025-12-31",
+      "ytd_base_close": 48063.2890625,
       "return_1y": 3.75,
       "annualized_volatility": 14.68,
       "max_drawdown_1y": -12.21,
@@ -455,9 +457,7 @@
         "source": "腾讯行情",
         "difference_pct": 0.0,
         "quote_time": "2026-12-24 13:50:51"
-      },
-      "ytd_base_date": "2025-12-31",
-      "ytd_base_close": 48063.2890625
+      }
     }
   ],
   "berkshire": {
